@@ -17,9 +17,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cutive&family=Mr+De+Haviland&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261115134144">
-<link rel="stylesheet" href="css/marca.css?v=20261115134144">
+<link rel="stylesheet" href="css/site.css?v=20261122135153">
+<link rel="stylesheet" href="css/marca.css?v=20261122135153">
+<script>try{if(localStorage.getItem("mimosa-fondo")==="blanco")document.documentElement.dataset.fondo="blanco"}catch(e){}</script>
 
+<link rel="stylesheet" href="css/firma-buttons.css?v=20261122135153">
 </head>
 <body data-page="preguntas">
 
@@ -27,14 +29,15 @@
   <div class="header__in">
     <a class="brand" href="index.html" aria-label="Mimosa Rustic Bakehouse, inicio"><span class="brand__logo" aria-hidden="true"></span><span class="brand__tag">Rustic Bakehouse</span></a>
     <nav class="nav" aria-label="Principal">
-      <a href="index.html"><span>Inicio</span><span class="nav-ico nav-ico--flor" aria-hidden="true"></span></a>
-      <a href="carta.html"><span>La carta</span><svg class="nav-ico nav-ico--taza" viewBox="0 0 24 24" aria-hidden="true"><path class="vapor" d="M9.5 2.5c-1.2 1.6 1.2 2.6 0 4.4"/><path class="vapor v2" d="M13.5 2.5c-1.2 1.6 1.2 2.6 0 4.4"/><path d="M4.5 9.5h12.5v4.2a6.2 6.2 0 0 1-12.5 0z" fill="#8FABBA"/><path d="M17 11h1.4a2.6 2.6 0 0 1 0 5.2H16.2" fill="none" stroke="#8FABBA" stroke-width="2"/><path d="M3 21h15.5" stroke="#E9E2D4" stroke-width="1.6" stroke-linecap="round"/></svg></a>
-      <a href="nosotros.html"><span>Nosotros</span><svg class="nav-ico nav-ico--corazon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.4A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.8c0 5.8-7.5 10.4-7.5 10.4z" fill="#BE7B65"/></svg></a>
-      <a href="eventos.html"><span>Eventos y talleres</span><svg class="nav-ico nav-ico--tarta" viewBox="0 0 24 24" aria-hidden="true"><path class="llama" d="M12 1.8c1.7 1.9 1.7 3.6 0 4.5-1.7-.9-1.7-2.6 0-4.5z" fill="#DDC47C"/><rect x="11.2" y="6.6" width="1.6" height="5" rx=".6" fill="#8FABBA"/><rect x="4" y="11.6" width="16" height="8.6" rx="2.2" fill="#BE7B65"/><path d="M4.2 14.6c1.9 1.6 3.9 1.6 5.8 0s3.9-1.6 5.8 0 3 1.1 4 .2" fill="none" stroke="#E9E2D4" stroke-width="1.4" stroke-linecap="round"/></svg></a>
-      <a href="visitanos.html"><span>Visítanos</span><svg class="nav-ico nav-ico--pin" viewBox="0 0 24 24" aria-hidden="true"><ellipse class="sombra" cx="12" cy="21.6" rx="3.6" ry="1" fill="#E9E2D4" opacity=".35"/><path d="M12 20.4s6.8-6 6.8-11.6a6.8 6.8 0 0 0-13.6 0c0 5.6 6.8 11.6 6.8 11.6z" fill="#DDC47C"/><circle cx="12" cy="8.9" r="2.6" fill="#F3EEE4"/></svg></a>
-      <a href="preguntas.html" aria-current="page"><span>Preguntas</span><svg class="nav-ico nav-ico--chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4.5h17v11.5H10l-4.4 4v-4H3.5z" fill="#8FABBA"/><circle class="p p1" cx="8" cy="10.3" r="1.35" fill="#F3EEE4"/><circle class="p p2" cx="12" cy="10.3" r="1.35" fill="#F3EEE4"/><circle class="p p3" cx="16" cy="10.3" r="1.35" fill="#F3EEE4"/></svg></a>
+      <a href="index.html"><span>Inicio</span></a>
+      <a href="carta.html"><span>La carta</span></a>
+      <a href="nosotros.html"><span>Nosotros</span></a>
+      <a href="eventos.html"><span>Eventos y talleres</span></a>
+      <a href="galeria.html"><span>Galería</span></a>
+      <a href="visitanos.html"><span>Visítanos</span></a>
+      <a href="preguntas.html" aria-current="page"><span>Preguntas</span></a>
     </nav>
-    <a class="btn" href="carta.html#encargos" data-wa="Hola Mimosa, me gustaría encargar una tarta.">Encargar una tarta</a>
+    <a class="firma-btn firma-btn--burdeos" href="carta.html#encargos" data-wa="Hola Mimosa, me gustaría encargar una tarta."><span class="firma-btn__mark" aria-hidden="true"></span><span class="firma-btn__label">Encargar una tarta</span><span class="firma-btn__arrow" aria-hidden="true">→</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobileMenu"><span>Menú</span><i></i></button>
   </div>
 </header>
@@ -45,6 +48,7 @@
     <a class="big" href="carta.html">La carta</a>
     <a class="big" href="nosotros.html">Nosotros</a>
     <a class="big" href="eventos.html">Eventos</a>
+    <a class="big" href="galeria.html">Galería</a>
     <a class="big" href="visitanos.html">Visítanos</a>
     <a class="big" href="preguntas.html">Preguntas</a>
   </nav>
@@ -63,7 +67,7 @@
   <div class="wrap faq__grid">
     <div class="faq__cab">
       <p class="lead" data-reveal>Las dudas que más nos llegan. Si no encuentras la tuya, escríbenos por WhatsApp o Instagram.</p>
-      <p style="margin-top:22px" data-reveal><a class="btn btn--wa" href="#" data-wa="Hola Mimosa, tengo una pregunta.">Escríbenos <span class="arr">→</span></a></p>
+      <p style="margin-top:22px" data-reveal><a class="firma-btn firma-btn--burdeos" href="#" data-wa="Hola Mimosa, tengo una pregunta."><span class="firma-btn__mark" aria-hidden="true"></span><span class="firma-btn__label">Escríbenos</span><span class="firma-btn__arrow" aria-hidden="true">→</span></a></p>
       <span class="ilus ilus--flor-3 c-melocoton faq__flor" aria-hidden="true"></span>
     </div>
     <div class="faq__lista" data-reveal>
@@ -77,11 +81,19 @@
       </details>
       <details class="faq__item">
         <summary><span>¿Qué puedo tomar en Mimosa?</span><i aria-hidden="true"></i></summary>
-        <div class="faq__resp"><p>Café y bebidas, cookies y brownies, tartas por porciones como la de queso o la red velvet, y bollería recién hecha, como los croissants de pistacho o los mimositos, mini croissants cubiertos de chocolate. Lo tienes todo en <a href="carta.html">la carta</a>.</p></div>
+        <div class="faq__resp"><p>Café y bebidas, cookies y brownies, tartas por porciones como la de queso o la red velvet, bollería recién hecha, como los croissants o los mimositos, mini croissants cubiertos de chocolate, y tostas y sándwiches sobre pan de masa madre. Lo tienes todo en <a href="carta.html">la carta</a>.</p></div>
+      </details>
+      <details class="faq__item">
+        <summary><span>¿Tenéis leche sin lactosa o vegetal?</span><i aria-hidden="true"></i></summary>
+        <div class="faq__resp"><p>Sí. Puedes pedir tu café con leche sin lactosa o con leche de avena.</p></div>
+      </details>
+      <details class="faq__item">
+        <summary><span>¿Qué café usáis?</span><i aria-hidden="true"></i></summary>
+        <div class="faq__resp"><p>Trabajamos con café de especialidad de <a href="https://somospuchero.com/" target="_blank" rel="noopener">Puchero</a>, de Valladolid.</p></div>
       </details>
       <details class="faq__item">
         <summary><span>¿Puedo encargar una tarta?</span><i aria-hidden="true"></i></summary>
-        <div class="faq__resp"><p>Sí. Hacemos tartas para cumpleaños, bodas y bautizos, además de cestas regalo y mesas dulces. Escríbenos por WhatsApp con unos días de antelación y la diseñamos contigo. Más información en <a href="carta.html#encargos">encargos</a>.</p></div>
+        <div class="faq__resp"><p>Sí. Hacemos tartas para cumpleaños, bodas y bautizos, además de cestas regalo y mesas dulces. Escríbenos por WhatsApp o llámanos al <a href="tel:+34686808220">686 80 82 20</a> con unos días de antelación y la diseñamos contigo. Más información en <a href="carta.html#encargos">encargos</a>.</p></div>
       </details>
       <details class="faq__item">
         <summary><span>¿Hacéis mesas dulces y catering para eventos?</span><i aria-hidden="true"></i></summary>
@@ -129,7 +141,8 @@
       ],
       "servesCuisine": [
         "Repostería",
-        "Café"
+        "Café",
+        "Desayunos"
       ],
       "sameAs": [
         "https://www.instagram.com/mimosarusticbakery/"
@@ -139,7 +152,8 @@
         "latitude": 27.7679395,
         "longitude": -15.5447249
       },
-      "hasMap": "https://maps.google.com/?cid=12351767496088054091"
+      "hasMap": "https://maps.google.com/?cid=12351767496088054091",
+      "telephone": "+34 686 80 82 20"
     },
     {
       "@type": "FAQPage",
@@ -165,7 +179,23 @@
           "name": "¿Qué puedo tomar en Mimosa?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Café y bebidas, cookies y brownies, tartas por porciones como la de queso o la red velvet, y bollería recién hecha, como los croissants de pistacho o los mimositos, mini croissants cubiertos de chocolate."
+            "text": "Café y bebidas, cookies y brownies, tartas por porciones como la de queso o la red velvet, bollería recién hecha, como los croissants o los mimositos, mini croissants cubiertos de chocolate, y tostas y sándwiches sobre pan de masa madre. Lo tienes todo en la carta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Tenéis leche sin lactosa o vegetal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Puedes pedir tu café con leche sin lactosa o con leche de avena."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué café usáis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Trabajamos con café de especialidad de Puchero, de Valladolid."
           }
         },
         {
@@ -173,7 +203,7 @@
           "name": "¿Puedo encargar una tarta?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sí. Hacemos tartas para cumpleaños, bodas y bautizos, además de cestas regalo y mesas dulces. Escríbenos por WhatsApp con unos días de antelación y la diseñamos contigo."
+            "text": "Sí. Hacemos tartas para cumpleaños, bodas y bautizos, además de cestas regalo y mesas dulces. Escríbenos por WhatsApp o llámanos al 686 80 82 20 con unos días de antelación y la diseñamos contigo. Más información en encargos."
           }
         },
         {
@@ -181,7 +211,7 @@
           "name": "¿Hacéis mesas dulces y catering para eventos?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sí. Preparamos mesas dulces para bodas y celebraciones, y catering dulce y salado para eventos de empresa e inauguraciones."
+            "text": "Sí. Preparamos mesas dulces para bodas y celebraciones, y catering dulce y salado para eventos de empresa e inauguraciones. Puedes verlo en eventos."
           }
         },
         {
@@ -189,7 +219,7 @@
           "name": "¿Organizáis talleres y catas?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sí. En Mimosa hacemos talleres y encuentros, como pintura en talegas o decoupage, y noches de cata de vino y de tarta de queso. Los anunciamos en Instagram."
+            "text": "Sí. En Mimosa hacemos talleres y encuentros, como pintura en talegas o decoupage, y noches de cata de vino y de tarta de queso. Los anunciamos en Instagram y en eventos."
           }
         }
       ]
@@ -200,7 +230,7 @@
 </section>
 </main>
 
-<a class="wa-float" href="carta.html#encargos" data-wa="Hola Mimosa, me gustaría encargar una tarta." aria-label="Encargar una tarta por WhatsApp"><svg class="wa-tarta" viewBox="0 0 24 24" aria-hidden="true"><path class="llama" d="M12 1.8c1.7 1.9 1.7 3.6 0 4.5-1.7-.9-1.7-2.6 0-4.5z" fill="#DDC47C"/><rect x="11.2" y="6.6" width="1.6" height="5" rx=".6" fill="#8FABBA"/><rect x="4" y="11.6" width="16" height="8.6" rx="2.2" fill="#BE7B65"/><path d="M4.2 14.6c1.9 1.6 3.9 1.6 5.8 0s3.9-1.6 5.8 0 3 1.1 4 .2" fill="none" stroke="#F3EEE4" stroke-width="1.4" stroke-linecap="round"/></svg>Encargar una tarta</a>
+<a class="wa-float firma-btn firma-btn--burdeos" href="carta.html#encargos" data-wa="Hola Mimosa, me gustaría encargar una tarta." aria-label="Encargar una tarta por WhatsApp"><span class="firma-btn__mark" aria-hidden="true"></span><span class="firma-btn__label">Encargar una tarta</span></a>
 <footer class="footer">
   <div class="footer__pattern" aria-hidden="true"></div>
   <div class="wrap">
@@ -234,6 +264,7 @@
           <li><a href="carta.html">La carta</a></li>
           <li><a href="nosotros.html">Nosotros</a></li>
           <li><a href="eventos.html">Eventos y talleres</a></li>
+          <li><a href="galeria.html">Galería</a></li>
           <li><a href="https://www.instagram.com/mimosarusticbakery/" target="_blank" rel="noopener">Instagram ↗</a></li>
         </ul>
       </div>
@@ -242,10 +273,14 @@
     <div class="footer__bottom">
       <span>© <span data-year>2026</span> Mimosa Rustic Bakehouse</span>
       <span>Tradición que florece</span>
+      <span class="fondo-sel" role="group" aria-label="Color de fondo">Fondo
+        <button type="button" data-fondo="actual" aria-pressed="true">Crema</button>
+        <button type="button" data-fondo="blanco" aria-pressed="false">Blanco</button>
+      </span>
     </div>
   </div>
 </footer>
 
-<script src="js/site.js?v=20261115134144" defer></script>
+<script src="js/site.js?v=20261122135153" defer></script>
 </body>
 </html>

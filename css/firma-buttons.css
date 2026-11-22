@@ -1,0 +1,159 @@
+/* MIMOSA · Firma: colores y silueta de los bocetos aprobados. */
+.firma-btn {
+  --firma-fill: #572326;
+  --firma-ink: #ffffff;
+  --firma-accent: #ddc47c;
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: fit-content;
+  min-height: 54px;
+  max-width: 100%;
+  padding: 13px 24px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--firma-ink);
+  font: italic 400 1.0625rem/1.4 "Compagnon", "Courier New", monospace;
+  letter-spacing: .01em;
+  text-transform: none;
+  text-align: center;
+  text-decoration: none;
+  -webkit-text-stroke: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  vertical-align: middle;
+  box-shadow: none;
+}
+.firma-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--firma-fill);
+  border-radius: inherit;
+  -webkit-mask: url("../img/botones/firma-silueta.png") center / 100% 100% no-repeat;
+  mask: url("../img/botones/firma-silueta.png") center / 100% 100% no-repeat;
+  transition: filter 180ms ease;
+  pointer-events: none;
+}
+/* La jerarquía de acción define el color, también en las variantes heredadas. */
+.section--dark .firma-btn {
+  --firma-fill: #ddc47c;
+  --firma-ink: #572326;
+  --firma-accent: #572326;
+}
+/* Botón secundario: sin borde, misma silueta que el principal; el color cambia según el fondo para que se distinga */
+.firma-btn--outline {
+  --firma-fill: #ddc47c;
+  --firma-ink: #572326;
+  --firma-accent: #572326;
+}
+.hero .firma-btn--outline { --firma-fill: #f3eee4; filter: drop-shadow(0 4px 10px rgba(87, 35, 38, .18)); } /* sobre el mantel dorado de la portada: crema de la marca, con una sombra suave en vez de borde */
+.firma-btn__mark {
+  display: block;
+  flex: 0 0 auto;
+  width: 19px;
+  height: 21px;
+  background: var(--firma-accent);
+  -webkit-mask: url("../img/marca/flor-3.svg") center / contain no-repeat;
+  mask: url("../img/marca/flor-3.svg") center / contain no-repeat;
+  transition: transform 180ms ease;
+  pointer-events: none;
+}
+.firma-btn__label { min-width: 0; overflow-wrap: anywhere; }
+.firma-btn span.firma-btn__label {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+  -webkit-text-stroke: 0;
+}
+.header .firma-btn { display: none; }
+.firma-btn__arrow {
+  flex: 0 0 auto;
+  font: normal 400 1.15em/1 "Courier New", monospace;
+  margin-left: 3px;
+  transition: transform 180ms ease;
+  pointer-events: none;
+}
+.firma-btn:focus-visible {
+  outline: 2px solid #572326;
+  outline-offset: 4px;
+}
+.section--dark .firma-btn:focus-visible { outline-color: #ffffff; }
+@media (hover: hover) {
+  .firma-btn:hover::before { filter: brightness(.94); }
+  .firma-btn:hover .firma-btn__arrow { transform: translateX(3px); }
+  .firma-btn:hover .firma-btn__mark { transform: rotate(12deg); }
+  .firma-btn--outline:hover { background: color-mix(in srgb, var(--firma-fill), #572326 6%); }
+}
+.firma-btn:active .firma-btn__label { opacity: .8; }
+.firma-btn:disabled, .firma-btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+.cafe-ctas .firma-btn { min-width: 205px; }
+.cafe-ctas.ilu-fila { gap: 18px; }
+.section-head .firma-btn { flex-shrink: 0; }
+.hero-ctas:has(.firma-btn) { flex-wrap: wrap; gap: 14px 18px; }
+.order:has(.firma-btn) > *, .order__form:has(.firma-btn) > * { min-width: 0; }
+.order__form:has(.firma-btn) { grid-template-columns: repeat(2, minmax(0, 1fr)); min-width: 0; }
+.order__form:has(.firma-btn) :is(input, select, textarea) { box-sizing: border-box; min-width: 0; max-width: 100%; width: 100%; }
+.visit-card > .firma-btn { margin-inline: auto; }
+.precios__mas.firma-btn { min-height: 44px; font-size: .9375rem; padding: 10px 12px; margin-top: 12px; }
+.firma-btn.wa-float {
+  position: fixed;
+  z-index: 50;
+  max-width: calc(100vw - 28px);
+  min-height: 48px;
+  height: auto;
+  padding: 12px 18px;
+  font: italic 400 1rem/1.4 "Compagnon", "Courier New", monospace;
+  box-shadow: none;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--firma-ink);
+}
+.firma-btn.wa-float span { display: block; }
+.firma-btn.wa-float:not(.is-visible) { pointer-events: none; }
+body.has-visible-order-action .firma-btn.wa-float {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(16px);
+}
+.header.is-solid .nav a {
+  border-radius: 3px;
+  background: #e9e2d4;
+  color: #572326;
+  font: italic 400 .9375rem/1.4 "Compagnon", "Courier New", monospace;
+  -webkit-text-stroke: 0;
+}
+.header.is-solid .nav a[aria-current="page"] { background: #ddc47c; color: #572326; }
+.header.is-solid .nav a:hover { background: #ddc47c; color: #572326; }
+.lb-btn {
+  border: 1px solid #e9e2d4;
+  border-radius: 3px;
+  color: #572326;
+  background: #e9e2d4;
+}
+.lb-btn:hover { background: #ddc47c; }
+.menu-btn:focus-visible { outline: 2px solid #572326; outline-offset: 3px; }
+.lb-btn:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
+@media (max-width: 760px) {
+  .cafe-ctas.ilu-fila { flex-direction: column; gap: 14px; }
+  .cafe-ctas .firma-btn { width: min(260px, 100%); }
+  .firma-btn { padding: 12px 18px; gap: 11px; min-height: 50px; }
+  .section-head:has(.firma-btn) { flex-wrap: wrap; gap: 18px; }
+  .firma-btn.wa-float { font-size: .9375rem; min-height: 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .firma-btn::before, .firma-btn__arrow, .firma-btn__mark { transition: none; }
+}
+@media (max-width: 700px) {
+  .order__form:has(.firma-btn) { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Botón flotante «Encargar una tarta»: aire entre la florecita y el texto */
+body .firma-btn.wa-float { column-gap: 10px; }

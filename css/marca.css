@@ -1523,3 +1523,441 @@ body.menu-open .header .brand__logo { color: var(--almond) !important; }
 
 /* Portada: sin el destello claro detrás de «mimosa», se ve el mantel entero */
 .portada-cafe::before { display: none !important; }
+
+/* Carta: subapartados (Tostas / Sándwiches) y precios */
+.carta-texto .menu-sub { margin: 0 0 4px; font-family: var(--menu); font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--peach); }
+.carta-texto .items + .menu-sub { margin-top: 26px; }
+.carta-texto .items .precio { font-family: var(--menu); font-size: 1.05rem; color: var(--bordeaux); white-space: nowrap; align-self: baseline; }
+.carta-texto .items p a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Portada: «hecho con mucho mimo» en la letra manuscrita de la marca (más gruesa que la anterior), en burdeos para que se lea */
+.cafe-lema {
+  font-family: var(--script), cursive; font-style: normal; font-weight: 400; text-transform: none; letter-spacing: 0;
+  color: var(--bordeaux); -webkit-text-stroke: .5px currentColor;
+  font-size: clamp(1.4rem, 1.9vw, 1.85rem); line-height: 1.1; margin-top: clamp(8px, 1.6vh, 16px);
+}
+@media (max-width: 760px) { .cafe-lema { font-size: 1.85rem; } }
+.portada-cafe .cafe-lema { margin-top: clamp(16px, 2.6vh, 26px); white-space: nowrap; }
+@media (max-width: 760px) {
+  .portada-cafe .cafe-lema { font-size: 1.15rem; margin-top: 10px; }
+  .portada-cafe .vierte .ilus--flor-1 { display: none; } /* en el móvil caería encima del chorro de café */
+}
+
+/* Tiras de fotos que se mueven (carta, eventos…): los bordes se funden en vez de cortar la foto a la mitad */
+.strip.desliza:not(.desliza--quieta) {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+}
+@media (max-width: 760px) {
+  .strip.desliza:not(.desliza--quieta) {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%);
+  }
+}
+
+/* Encargos (carta): aviso de alergias justo debajo del botón de enviar, para que se vea */
+.order__alergias { grid-column: 1 / -1; margin: 12px 0 0; font-size: .95rem; line-height: 1.5; color: var(--bordeaux); font-style: italic; }
+.order__alergias::before { content: "⚠ "; font-style: normal; }
+
+/* Botón «Menú» más grande y fácil de tocar */
+.menu-btn { font-size: 17px; gap: 12px; padding: 10px 4px; min-height: 44px; }
+.menu-btn i { gap: 6px; }
+.menu-btn i::before, .menu-btn i::after { width: 28px; height: 2px; }
+.menu-open .menu-btn i::before { transform: translateY(4px) rotate(45deg); }
+.menu-open .menu-btn i::after { transform: translateY(-4px) rotate(-45deg); }
+@media (min-width: 1021px) {
+  .menu-btn { font-size: 19px; gap: 14px; }
+  .menu-btn i::before, .menu-btn i::after { width: 34px; }
+}
+
+/* Inicio · Reseñas de Google (el widget se pega dentro de .resenas__widget) */
+.resenas { text-align: center; }
+.resenas__cab { max-width: 620px; margin: 0 auto clamp(26px, 4vw, 44px); }
+.resenas__sub { margin: 14px auto 0; color: var(--muted); }
+.resenas__widget:empty { display: none; }
+.resenas__widget { margin: 0 auto clamp(26px, 4vw, 40px); max-width: 1100px; }
+.resenas__acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 0; }
+
+/* Inicio · Cinta de reseñas: tarjetas que pasan despacio, bordes fundidos y pausa al pasar el ratón */
+.resenas__nota { margin: 10px 0 0; font-family: var(--type), serif; letter-spacing: .04em; color: var(--bordeaux); }
+.resenas__nota span { color: var(--gold); -webkit-text-stroke: .6px #b89a45; margin-right: 4px; }
+.resenas__cinta {
+  overflow: hidden; padding: 14px 0 34px; margin-bottom: clamp(10px, 2vw, 24px);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+}
+.resenas__pista { display: flex; gap: 22px; width: max-content; animation: resenas-pasan var(--dur, 60s) linear infinite; }
+.resenas__cinta:hover .resenas__pista, .resenas__cinta:focus-within .resenas__pista { animation-play-state: paused; }
+@keyframes resenas-pasan { to { transform: translateX(calc(-50% - 11px)); } }
+.resena {
+  flex: 0 0 auto; width: clamp(260px, 26vw, 330px); margin: 0; padding: 22px 22px 18px; text-align: left;
+  display: flex; flex-direction: column; gap: 12px;
+  background: #f7f2e8; border-radius: 16px; color: var(--bordeaux);
+  box-shadow: 0 1px 0 rgba(87, 35, 38, .06), 0 12px 26px -16px rgba(87, 35, 38, .35);
+}
+.resena__estrellas { color: var(--gold); letter-spacing: .14em; font-size: 15px; -webkit-text-stroke: .5px #b89a45; }
+.resena blockquote { margin: 0; font-size: 15px; line-height: 1.55; font-style: italic; flex: 1; }
+.resena figcaption { display: flex; align-items: center; gap: 10px; }
+.resena figcaption b { display: block; font-weight: 400; font-size: 15px; }
+.resena figcaption small { display: block; font-size: 12px; color: var(--muted); }
+.resena__inicial { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; flex: 0 0 auto; font-size: 16px; color: #fff; background: var(--c, var(--peach)); }
+.resena__inicial.c-melocoton { --c: var(--peach); } .resena__inicial.c-azul { --c: var(--steel); } .resena__inicial.c-oro { --c: #c9ab5c; }
+@media (max-width: 760px) {
+  .resenas__cinta { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%); }
+  .resena { width: 78vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .resenas__cinta { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .resenas__pista { animation: none; padding: 0 var(--pad, 20px); }
+}
+.resena figcaption { justify-content: flex-start; padding: 0; }
+
+/* Reseñas: insignia de Google (cristal suave, logo, nota y estrellas) */
+.resenas__nota { margin: 18px 0 0; }
+.g-nota {
+  display: inline-flex; align-items: center; gap: 14px; padding: 12px 22px 12px 16px;
+  border-radius: 18px; text-decoration: none; color: var(--bordeaux);
+  background: rgba(255, 255, 255, .55); -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), 0 14px 30px -18px rgba(87, 35, 38, .45);
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.g-nota:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8), 0 18px 34px -18px rgba(87, 35, 38, .5); }
+.g-nota__logo { width: 34px; height: 34px; flex: 0 0 auto; }
+.g-nota__num { font-family: var(--type), serif; font-size: 1.7rem; line-height: 1; letter-spacing: -.01em; -webkit-text-stroke: .4px currentColor; }
+.g-nota__estrellas { color: #f4b400; font-size: 1.25rem; letter-spacing: .12em; line-height: 1; }
+@media (max-width: 760px) { .g-nota { gap: 10px; padding: 10px 16px 10px 12px; } .g-nota__logo { width: 28px; height: 28px; } .g-nota__num { font-size: 1.4rem; } .g-nota__estrellas { font-size: 1.05rem; } }
+.resenas__nota .g-nota__num { color: var(--bordeaux); -webkit-text-stroke: .4px currentColor; margin: 0; }
+.resenas__nota .g-nota__estrellas { color: #f4b400; -webkit-text-stroke: 0; margin: 0; }
+
+/* ===== Cajas de texto con la forma de etiqueta del manual de marca (la misma que las etiquetas de la vitrina) =====
+   Se recorta el fondo con la silueta de etiqueta-2.svg por «9 trozos»: esquinas y ondas mantienen su tamaño
+   aunque la caja sea grande. En navegadores sin soporte se ve la caja rectangular de siempre. */
+.que-es__panel, .card { position: relative; isolation: isolate; }
+.que-es__panel { background: transparent; }
+.card { background: transparent; box-shadow: none; }
+.que-es__panel::before, .card::before, .card::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  -webkit-mask-box-image: url("../img/marca/etiqueta-2.svg") 46 64 46 64 / 34px 48px 34px 48px stretch;
+}
+.que-es__panel::before { z-index: -1; background: var(--gold); }
+.card::before { z-index: -1; background: var(--almond-3); }
+.card::after { z-index: -2; background: var(--bordeaux); translate: 10px 10px; }   /* la «sombra» burdeos de siempre, con la misma forma */
+/* un poco más de aire dentro para que el texto no toque las ondas del borde */
+.que-es__panel { padding: clamp(40px, 5.5vw, 70px) clamp(40px, 5.5vw, 72px); }
+.card { padding-top: max(var(--card-pt, 0px), 44px); }
+@media (max-width: 760px) {
+  .que-es__panel::before, .card::before, .card::after { -webkit-mask-box-image: url("../img/marca/etiqueta-2.svg") 46 64 46 64 / 26px 34px 26px 34px stretch; }
+  .card::after { translate: 7px 7px; }
+}
+
+/* Pie: «hecho con mucho mimo» con la misma letra que en la portada (en dorado sobre el burdeos) */
+.footer .footer__hand { font-family: var(--script), cursive; font-style: normal; text-transform: none; color: var(--gold); -webkit-text-stroke: .5px currentColor; font-size: clamp(1.4rem, 1.9vw, 1.85rem); line-height: 1.1; }
+.footer .footer__hand { text-transform: lowercase; }
+
+/* «¿Qué es Mimosa?»: más aire dentro de la etiqueta dorada */
+.que-es__panel { padding: clamp(56px, 7vw, 96px) clamp(52px, 7vw, 100px) clamp(60px, 7.5vw, 104px); }
+@media (max-width: 760px) { .que-es__panel { padding: 52px 34px 56px; } }
+
+/* Nosotros: las cajas de color también con la forma de etiqueta de la marca */
+.manifiesto__panel, .value, [data-page="nosotros"] .band__content { position: relative; isolation: isolate; }
+.manifiesto__panel { --caja: var(--steel); background: transparent; }
+.value--oro { --caja: var(--gold); background: transparent; }
+.value--melocoton { --caja: var(--peach); background: transparent; }
+.value--azul { --caja: var(--steel); background: transparent; }
+[data-page="nosotros"] .band__content { --caja: var(--paper); background: transparent; box-shadow: none; border-radius: 0; }
+.manifiesto__panel::before, .value::before, [data-page="nosotros"] .band__content::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--caja);
+  -webkit-mask-box-image: url("../img/marca/etiqueta-2.svg") 46 64 46 64 / 34px 48px 34px 48px stretch;
+}
+.value--melocoton::before { -webkit-mask-box-image: url("../img/marca/etiqueta-1.svg") 46 64 46 64 / 34px 48px 34px 48px stretch; }
+.manifiesto__panel { padding: clamp(44px, 5.5vw, 70px) clamp(40px, 5.5vw, 68px); }
+.value { padding: clamp(40px, 4vw, 52px) clamp(34px, 3.6vw, 46px); }
+[data-page="nosotros"] .band__content { padding: clamp(44px, 5vw, 60px) clamp(36px, 4.5vw, 56px); }
+@media (max-width: 760px) {
+  .manifiesto__panel::before, .value::before, [data-page="nosotros"] .band__content::before { -webkit-mask-box-image: url("../img/marca/etiqueta-2.svg") 46 64 46 64 / 26px 34px 26px 34px stretch; }
+  .value--melocoton::before { -webkit-mask-box-image: url("../img/marca/etiqueta-1.svg") 46 64 46 64 / 26px 34px 26px 34px stretch; }
+}
+
+/* ===== Galería ===== */
+.galeria__filtros { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 clamp(26px, 4vw, 44px); }
+.galeria__filtro {
+  font: italic 400 15px/1 var(--type), serif; color: var(--bordeaux); cursor: pointer;
+  padding: 11px 18px; border: 0; border-radius: 999px; background: rgba(87, 35, 38, .08);
+  transition: background .25s, color .25s;
+}
+.galeria__filtro:hover { background: rgba(87, 35, 38, .16); }
+.galeria__filtro.is-activo { background: var(--bordeaux); color: var(--almond); }
+.galeria__rejilla { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1.2vw, 16px); }
+.galeria__foto { margin: 0; aspect-ratio: 1; overflow: hidden; border-radius: 10px; cursor: zoom-in; background: var(--almond-2); }
+.galeria__foto img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease); }
+.galeria__foto:hover img { transform: scale(1.04); }
+.galeria__foto[hidden] { display: none; }
+.galeria__mas { display: flex; justify-content: center; margin: clamp(28px, 4vw, 44px) 0 0; }
+@media (max-width: 900px) { .galeria__rejilla { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .galeria__rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } .galeria__filtro { font-size: 14px; padding: 10px 14px; } }
+
+/* Cajas con forma de etiqueta: el texto siempre separado de las ondas del borde (ondas: 34/48 px; en móvil 26/34 px) */
+main .card, .manifiesto__panel, .value, [data-page="nosotros"] .band__content { padding: clamp(52px, 5vw, 64px) clamp(62px, 5.5vw, 76px) !important; }
+@media (max-width: 760px) {
+  main .card, .manifiesto__panel, .value, [data-page="nosotros"] .band__content, .que-es__panel { padding: 44px 46px 46px !important; }
+}
+
+/* Panel «Menú»: con 7 apartados todo cabe en pantalla y respira (el tamaño se adapta también al alto de la pantalla) */
+.mobile-menu { overflow-y: auto; padding-top: max(96px, 12vh); padding-bottom: 40px; }
+.mobile-menu nav { gap: clamp(8px, 1.9vh, 22px) !important; }
+.fuente-mimosa .mobile-menu a.big, .mobile-menu a.big { font-size: clamp(2rem, min(4.6vw, 7vh), 4.2rem) !important; line-height: 1.12; padding-bottom: .06em; }
+@media (max-width: 1020px) {
+  .fuente-mimosa .mobile-menu a.big, .mobile-menu a.big { font-size: clamp(1.9rem, min(10vw, 6.2vh), 3.4rem) !important; }
+}
+
+/* ===== Galería «más loca» ===== */
+/* 1) Dos filas en movimiento, en sentidos opuestos; aceleran al hacer scroll y se pueden arrastrar */
+.galeria-velocidad { padding: clamp(10px, 2vw, 24px) 0 clamp(20px, 3vw, 36px); overflow: hidden; display: grid; gap: clamp(10px, 1.4vw, 18px);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%); }
+.gv__fila { overflow: hidden; cursor: grab; touch-action: pan-y; }
+.gv__fila.is-arrastrando { cursor: grabbing; }
+.gv__pista { display: flex; gap: clamp(10px, 1.4vw, 18px); width: max-content; will-change: transform; }
+.gv__foto { margin: 0; flex: 0 0 auto; width: clamp(160px, 17vw, 250px); aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; background: var(--almond-2); cursor: zoom-in; }
+.gv__fila[data-sentido="1"] .gv__foto { aspect-ratio: 5 / 4; width: clamp(190px, 21vw, 300px); }
+.gv__foto img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; user-select: none; }
+.gv__foto:nth-child(3n) { rotate: -1.2deg; } .gv__foto:nth-child(4n) { rotate: 1deg; }
+
+/* 2) Pestañas de filtro con subrayado */
+.galeria__filtros { gap: 6px 26px !important; border-bottom: 1px solid rgba(87, 35, 38, .14); padding-bottom: 2px; }
+.galeria__filtro { background: none !important; border-radius: 0 !important; padding: 12px 2px !important; position: relative; color: var(--muted) !important; font-size: 16px !important; }
+.galeria__filtro::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 2px; background: var(--bordeaux); transform: scaleX(0); transition: transform .35s var(--ease); }
+.galeria__filtro:hover { color: var(--bordeaux) !important; }
+.galeria__filtro.is-activo { color: var(--bordeaux) !important; }
+.galeria__filtro.is-activo::after { transform: scaleX(1); }
+
+/* 3) Rejilla «bento»: fotos grandes, altas y anchas mezcladas */
+.galeria__rejilla { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; grid-auto-rows: clamp(150px, 17vw, 250px); grid-auto-flow: dense; }
+.galeria__foto { aspect-ratio: auto !important; border-radius: 14px; }
+.galeria__foto.b-grande { grid-column: span 2; grid-row: span 2; }
+.galeria__foto.b-alta { grid-row: span 2; }
+.galeria__foto.b-ancha { grid-column: span 2; }
+.galeria__foto.is-entrando { animation: foto-entra .6s cubic-bezier(.2, .8, .25, 1) both; animation-delay: calc(var(--i, 0) * 45ms); }
+@keyframes foto-entra { from { opacity: 0; transform: translateY(18px) scale(.96); } }
+@media (max-width: 900px) { .galeria__rejilla { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; grid-auto-rows: clamp(120px, 28vw, 220px); } }
+@media (max-width: 560px) {
+  .galeria__rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-auto-rows: 42vw; }
+  .galeria__filtros { gap: 4px 18px !important; }
+  .gv__foto { width: 40vw; } .gv__fila[data-sentido="1"] .gv__foto { width: 52vw; }
+}
+@media (prefers-reduced-motion: reduce) { .gv__fila { overflow-x: auto; } .galeria__foto.is-entrando { animation: none; } }
+
+/* Inicio · «Mimosa en fotos»: una sola fila en movimiento como adelanto de la galería */
+.section-head:has(+ .galeria-velocidad) { flex-direction: column; align-items: center; text-align: center; gap: 18px; }
+.galeria-velocidad--inicio { padding-top: 0; }
+.galeria-velocidad--inicio .gv__foto { width: clamp(180px, 19vw, 270px); }
+@media (max-width: 560px) { .galeria-velocidad--inicio .gv__foto { width: 46vw; } }
+
+/* Barra flotante y sus apartados con la forma irregular de etiqueta (ondas pequeñas, proporcionales a su altura) */
+.header.is-solid {
+  border-radius: 0 !important;
+  -webkit-mask-box-image: url("../img/marca/etiqueta-2.svg") 46 64 46 64 / 13px 22px 13px 22px stretch;
+}
+.header.is-solid .nav a {
+  border-radius: 0 !important;
+  -webkit-mask-box-image: url("../img/marca/etiqueta-1.svg") 46 64 46 64 / 7px 11px 7px 11px stretch;
+}
+.header.is-solid .nav a:nth-child(even) { -webkit-mask-box-image: url("../img/marca/etiqueta-2.svg") 46 64 46 64 / 7px 11px 7px 11px stretch; }
+@media (max-width: 760px) {
+  .header.is-solid { -webkit-mask-box-image: url("../img/marca/etiqueta-2.svg") 46 64 46 64 / 11px 18px 11px 18px stretch; }
+}
+
+/* (corrección) la barra no se recorta a sí misma: su fondo burdeos va en una capa detrás con la forma de etiqueta */
+.header.is-solid {
+  -webkit-mask-box-image: none !important;
+  background: transparent !important; border-color: transparent !important; box-shadow: none !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important; isolation: isolate;
+}
+.header.is-solid::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: rgba(87, 35, 38, .96);
+  -webkit-mask-box-image: url("../img/marca/etiqueta-2.svg") 46 64 46 64 / 13px 22px 13px 22px stretch;
+}
+.header.is-solid::after {   /* sombra suave debajo */
+  content: ""; position: absolute; inset: 16px 26px -10px; z-index: -2; pointer-events: none;
+  background: rgba(40, 14, 16, .45); filter: blur(14px); border-radius: 40px;
+}
+.menu-open .header.is-solid::after { display: none; }
+@media (max-width: 760px) {
+  .header.is-solid::before { -webkit-mask-box-image: url("../img/marca/etiqueta-2.svg") 46 64 46 64 / 11px 18px 11px 18px stretch; }
+}
+
+/* (corrección 2) en piezas finas la silueta se estira entera, como en las etiquetas de la vitrina */
+.header.is-solid::before, .header.is-solid .nav a {
+  -webkit-mask-box-image: none !important;
+  -webkit-mask: url("../img/marca/etiqueta-2.svg") center / 100% 100% no-repeat; mask: url("../img/marca/etiqueta-2.svg") center / 100% 100% no-repeat;
+}
+.header.is-solid .nav a:nth-child(odd) { -webkit-mask: url("../img/marca/etiqueta-1.svg") center / 100% 100% no-repeat; mask: url("../img/marca/etiqueta-1.svg") center / 100% 100% no-repeat; }
+.header.is-solid .nav a { padding-inline: 16px !important; }
+
+/* (corrección 3) siluetas que sí se estiran a lo largo (copias de la etiqueta con preserveAspectRatio="none") */
+.header.is-solid::before, .header.is-solid .nav a:nth-child(even) {
+  -webkit-mask: url("../img/marca/etiqueta-2-libre.svg") center / 100% 100% no-repeat; mask: url("../img/marca/etiqueta-2-libre.svg") center / 100% 100% no-repeat;
+}
+.header.is-solid .nav a:nth-child(odd) {
+  -webkit-mask: url("../img/marca/etiqueta-1-libre.svg") center / 100% 100% no-repeat; mask: url("../img/marca/etiqueta-1-libre.svg") center / 100% 100% no-repeat;
+}
+
+/* Barra flotante con forma de etiqueta: más margen dentro para que «mimosa» y «Preguntas» queden dentro de la silueta */
+.header.is-solid .header__in { padding: 0 34px 0 48px !important; }
+@media (max-width: 760px) { .header.is-solid .header__in { padding: 0 28px 0 32px !important; } }
+
+/* La barra vuelve a ser redonda (cápsula); los apartados siguen con forma de etiqueta */
+.header.is-solid::before { -webkit-mask: none !important; mask: none !important; border-radius: 999px; }
+.header.is-solid .header__in { padding: 0 12px 0 28px !important; }
+@media (max-width: 760px) { .header.is-solid .header__in { padding: 0 18px 0 22px !important; } }
+
+/* ===== Encargos: desplegables propios con el estilo de Mimosa (el <select> real sigue debajo para el formulario) ===== */
+.desp { position: relative; }
+.desp select { position: absolute !important; inset: 0; opacity: 0; pointer-events: none; }
+.desp__btn {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 2px 11px; background: none; border: 0; border-bottom: 1.5px solid rgba(87, 35, 38, .45);
+  font: italic 400 16px/1.3 var(--type), serif; color: var(--bordeaux); text-align: left; cursor: pointer;
+  transition: border-color .25s;
+}
+.desp__btn:hover, .desp.is-abierto .desp__btn { border-color: var(--bordeaux); }
+.desp__btn:focus-visible { outline: 2px solid var(--bordeaux); outline-offset: 4px; border-radius: 4px; }
+.desp__btn.is-vacio .desp__valor { color: rgba(87, 35, 38, .6); }
+.desp__flecha { width: 12px; height: 12px; flex: 0 0 auto; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; rotate: 45deg; translate: 0 -3px; transition: rotate .3s var(--ease), translate .3s var(--ease); }
+.desp.is-abierto .desp__flecha { rotate: 225deg; translate: 0 3px; }
+.desp__lista {
+  position: absolute; z-index: 30; left: -6px; right: -6px; top: calc(100% + 8px);
+  max-height: min(340px, 52vh); overflow-y: auto; overscroll-behavior: contain; margin: 0; padding: 10px;
+  list-style: none; background: #f7f2e8; border-radius: 16px;
+  box-shadow: 0 1px 0 rgba(87, 35, 38, .06), 0 22px 40px -16px rgba(87, 35, 38, .45);
+  opacity: 0; transform: translateY(-6px) scale(.98); transform-origin: top center; pointer-events: none;
+  transition: opacity .2s ease, transform .25s var(--ease);
+}
+.desp.is-abierto .desp__lista { opacity: 1; transform: none; pointer-events: auto; }
+.desp__grupo { padding: 10px 12px 4px; font: italic 400 13px/1.2 var(--type), serif; color: var(--peach); }
+.desp__op {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; cursor: pointer;
+  font: italic 400 15px/1.3 var(--type), serif; color: var(--bordeaux);
+}
+.desp__op::before {   /* florecita de la marca en la opción elegida */
+  content: ""; width: 14px; height: 14px; flex: 0 0 auto; background: var(--gold);
+  -webkit-mask: url("../img/marca/flor-1.svg") center / contain no-repeat; mask: url("../img/marca/flor-1.svg") center / contain no-repeat;
+  opacity: 0; transform: scale(.4) rotate(-40deg); transition: opacity .2s, transform .3s var(--ease);
+}
+.desp__op.is-activa { background: rgba(221, 196, 124, .35); }
+.desp__op[aria-selected="true"] { color: var(--bordeaux); -webkit-text-stroke: .35px currentColor; }
+.desp__op[aria-selected="true"]::before { opacity: 1; transform: none; background: var(--peach); }
+.desp__op.es-vacia { color: rgba(87, 35, 38, .55); }
+.bloque--azul .desp__btn { color: var(--bordeaux); }
+@media (max-width: 560px) { .desp__lista { left: 0; right: 0; } }
+.desp__lista:focus, .desp__lista:focus-visible { outline: none; }
+
+/* ===== Encargos: opciones a la vista como botoncitos (sin desplegables) ===== */
+.opc__real { position: absolute !important; width: 1px !important; height: 1px !important; opacity: 0; pointer-events: none; }
+.field:has(.opc) { position: relative; }
+.opc { display: grid; gap: 10px; padding-top: 6px; }
+.opc__tipos { display: flex; flex-wrap: wrap; gap: 4px 18px; border-bottom: 1px solid rgba(87, 35, 38, .2); }
+.opc__tipo { position: relative; background: none; border: 0; padding: 8px 0 9px; cursor: pointer; font: italic 400 15px/1 var(--type), serif; color: rgba(87, 35, 38, .65); }
+.opc__tipo::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--bordeaux); transform: scaleX(0); transition: transform .3s var(--ease); }
+.opc__tipo:hover, .opc__tipo.is-activo { color: var(--bordeaux); }
+.opc__tipo.is-activo::after { transform: scaleX(1); }
+.opc__fila { display: none; flex-wrap: wrap; gap: 8px; }
+.opc__fila.is-visible { display: flex; animation: opc-entra .35s var(--ease) both; }
+@keyframes opc-entra { from { opacity: 0; transform: translateY(4px); } }
+.opc__chip {
+  display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px; cursor: pointer;
+  font: italic 400 14.5px/1.2 var(--type), serif; color: var(--bordeaux);
+  background: rgba(243, 238, 228, .72); border: 0; border-radius: 999px;
+  transition: background .2s, color .2s, transform .2s var(--ease);
+}
+.opc__chip:hover { background: #f3eee4; transform: translateY(-1px); }
+.opc__chip[aria-checked="true"] { background: var(--bordeaux); color: var(--almond); }
+.opc__chip[aria-checked="true"]::before {
+  content: ""; width: 13px; height: 13px; background: var(--gold);
+  -webkit-mask: url("../img/marca/flor-1.svg") center / contain no-repeat; mask: url("../img/marca/flor-1.svg") center / contain no-repeat;
+}
+.opc__chip:focus-visible, .opc__tipo:focus-visible { outline: 2px solid var(--bordeaux); outline-offset: 3px; }
+/* «Qué te apetece» y «Ocasión» tienen muchas opciones: ocupan todo el ancho del formulario */
+#orderForm .field:has(#f-tarta), #orderForm .field:has(#f-ocasion) { grid-column: 1 / -1; }
+
+#orderForm .field[hidden] { display: none !important; }
+.opc { align-content: start; } .opc__fila { align-items: flex-start; }
+
+/* ===== Encargos: calendario propio ===== */
+.cal { position: relative; }
+.cal__campo {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 2px 11px; background: none; border: 0; border-bottom: 1.5px solid rgba(87, 35, 38, .45);
+  font: italic 400 16px/1.3 var(--type), serif; color: rgba(87, 35, 38, .6); text-align: left; cursor: pointer; transition: border-color .25s;
+}
+.cal__campo.tiene-valor { color: var(--bordeaux); }
+.cal__campo:hover, .cal.is-abierto .cal__campo { border-color: var(--bordeaux); }
+.cal__campo:focus-visible { outline: 2px solid var(--bordeaux); outline-offset: 4px; border-radius: 4px; }
+.cal__icono { width: 20px; height: 20px; flex: 0 0 auto; background: currentColor; color: var(--bordeaux);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='3'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='3'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E") center / contain no-repeat; }
+.cal__panel {
+  position: absolute; z-index: 40; top: calc(100% + 10px); left: 0; width: min(330px, calc(100vw - 32px)); padding: 16px 16px 14px;
+  background: #f7f2e8; border-radius: 18px; color: var(--bordeaux);
+  box-shadow: 0 1px 0 rgba(87, 35, 38, .06), 0 24px 44px -18px rgba(87, 35, 38, .5);
+  opacity: 0; transform: translateY(-6px) scale(.98); transform-origin: top left; pointer-events: none; visibility: hidden;
+  transition: opacity .2s ease, transform .25s var(--ease), visibility 0s .25s;
+}
+.cal.is-abierto .cal__panel { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition: opacity .2s ease, transform .25s var(--ease); }
+.cal__panel:focus { outline: none; }
+.cal__cab { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.cal__mes { margin: 0; font-family: var(--script), cursive; font-size: 1.45rem; line-height: 1; -webkit-text-stroke: .4px currentColor; text-transform: lowercase; }
+.cal__nav { width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(87, 35, 38, .08); color: var(--bordeaux); font-size: 20px; line-height: 1; cursor: pointer; }
+.cal__nav:hover:not(:disabled) { background: var(--gold); }
+.cal__nav:disabled { opacity: .3; cursor: default; }
+.cal__semana, .cal__dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+.cal__semana span { font: italic 400 12px/2 var(--type), serif; color: var(--peach); }
+.cal__dia {
+  aspect-ratio: 1; border: 0; border-radius: 50%; background: none; cursor: pointer;
+  font: 400 15px/1 var(--type), serif; color: var(--bordeaux); transition: background .15s, color .15s;
+}
+.cal__dia:hover:not(:disabled) { background: rgba(221, 196, 124, .5); }
+.cal__dia:focus-visible { outline: 2px solid var(--bordeaux); outline-offset: 1px; }
+.cal__dia:disabled { color: rgba(87, 35, 38, .28); cursor: default; }
+.cal__dia.es-cerrado { text-decoration: line-through; text-decoration-color: rgba(87, 35, 38, .25); }
+.cal__dia.es-hoy { box-shadow: inset 0 0 0 1.5px rgba(87, 35, 38, .3); }
+.cal__dia[aria-pressed="true"] { background: var(--bordeaux); color: var(--almond); }
+.cal__nota { margin: 10px 2px 0; font: italic 400 12px/1.4 var(--type), serif; color: var(--muted); }
+
+/* calendario: retoques (mes en una línea, menos ruido, días libres a la vista) */
+.cal__mes { white-space: nowrap; font-size: 1.6rem; }
+.cal__mes small { font: italic 400 13px/1 var(--type), serif; -webkit-text-stroke: 0; color: var(--peach); margin-left: 4px; text-transform: none; }
+.cal__dia.es-cerrado { text-decoration: none; }
+.cal__dia:disabled { color: rgba(87, 35, 38, .22); }
+.cal__dia:not(:disabled) { background: rgba(221, 196, 124, .3); font-weight: 600; }
+.cal__dia:not(:disabled):hover { background: var(--gold); }
+.cal__dia.es-hoy { box-shadow: none; position: relative; }
+.cal__dia.es-hoy::after { content: ""; position: absolute; left: 50%; bottom: 5px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--peach); }
+.cal__dia:focus-visible { outline: 2px solid var(--peach); outline-offset: 1px; }
+.cal__dia[aria-pressed="true"] { background: var(--bordeaux); color: var(--almond); }
+
+/* ===== Carta: las bandas de color vuelven a alternarse (con tostas no se distinguía la bollería) ===== */
+.carta-frame:has(#cafe) { background: none; box-shadow: none; clip-path: none; }
+.carta-frame:has(#bolleria) { background: rgba(143, 171, 186, .16); box-shadow: 0 0 0 100vmax rgba(143, 171, 186, .16); clip-path: inset(0 -100vmax); }
+.carta-frame:has(#regalos) { background: rgba(221, 196, 124, .16); box-shadow: 0 0 0 100vmax rgba(221, 196, 124, .16); clip-path: inset(0 -100vmax); }
+
+/* ===== Fondo blanco opcional ===== */
+html[data-fondo="blanco"] { --bg: #fff; --almond: #fff; }
+html[data-fondo="blanco"], html[data-fondo="blanco"] body { background: #fff; }
+.fondo-sel { display: inline-flex; align-items: center; gap: 6px; }
+.fondo-sel button {
+  font: inherit; font-size: 12px; color: rgba(233, 226, 212, .75); background: none; cursor: pointer;
+  border: 1px solid rgba(233, 226, 212, .3); border-radius: 999px; padding: 3px 11px; transition: background .2s, color .2s;
+}
+.fondo-sel button:hover { color: #fff; border-color: rgba(233, 226, 212, .6); }
+.fondo-sel button[aria-pressed="true"] { background: #E9E2D4; border-color: #E9E2D4; color: #572326; }
+html[data-fondo="blanco"] .fondo-sel button[aria-pressed="true"] { background: #fff; border-color: #fff; }
+
+/* conmutador de fondo: en su propia fila, centrado y a la vista (el botón flotante tapaba la esquina) */
+.footer__bottom { flex-wrap: wrap; }
+.footer__bottom .fondo-sel { order: 5; flex-basis: 100%; justify-content: center; gap: 8px; margin-top: 18px; font-size: 13px; }
+.fondo-sel button { font-size: 13px; padding: 6px 16px; }
+
+/* fondo blanco: solo el fondo de página; el crema de la marca (logos, textos sobre burdeos) se queda igual */
+html[data-fondo="blanco"] { --bg: #fff; --almond: #E9E2D4; }
+html[data-fondo="blanco"] .ribbon { background: #fff; }
+@media (max-width: 760px) { .footer__bottom { padding-bottom: 84px; } .footer__bottom .fondo-sel { justify-content: flex-start; } }

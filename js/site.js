@@ -208,8 +208,8 @@
    sin "+", espacios ni guiones. Ejemplo: '34600123456'
    Mientras esté vacío, los botones abren el chat de Instagram.
    ========================================================== */
-const MIMOSA_WHATSAPP = '';
-const MIMOSA_TELEFONO = ''; // p. ej. '+34 600 000 000'; mientras esté vacío no se muestra «Llamar»
+const MIMOSA_WHATSAPP = '34686808220';
+const MIMOSA_TELEFONO = '+34 686 80 82 20'; // p. ej. '+34 600 000 000'; mientras esté vacío no se muestra «Llamar»
 
 (() => {
   const $ = (s, c = document) => c.querySelector(s);
@@ -253,7 +253,7 @@ const MIMOSA_TELEFONO = ''; // p. ej. '+34 600 000 000'; mientras esté vacío n
       const msg = [
         'Hola Mimosa, me gustaría hacer un encargo:',
         `- Encargo: ${f.tarta}`,
-        `- Tamaño: ${f.tamano}`,
+        f.tamano ? `- Tamaño: ${f.tamano}` : '',
         `- Fecha: ${fecha}`,
         (f.ocasion === 'otra' ? f.ocasion_otra : f.ocasion) ? `- Ocasión: ${f.ocasion === 'otra' ? f.ocasion_otra : f.ocasion}` : '',
         f.notas ? `- Detalles: ${f.notas}` : '',
@@ -743,4 +743,263 @@ document.querySelectorAll('[data-fotos]').forEach(b => b.addEventListener('click
   ajustar();
   addEventListener('load', ajustar);
   let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(ajustar, 200); });
+})();
+
+;
+/* MIMOSA: el botón flotante cede el espacio al encargo de la página. */
+(() => {
+  const floatingButton = document.querySelector('.wa-float');
+  const orderActions = document.querySelectorAll('main .firma-btn[data-wa*="encargar una tarta"], .order__form button');
+  if (!floatingButton || !orderActions.length) return;
+  const update = () => {
+    const visible = [...orderActions].some(action => {
+      const rect = action.getBoundingClientRect();
+      return rect.height > 0 && rect.bottom > 80 && rect.top < innerHeight - 16;
+    });
+    document.body.classList.toggle('has-visible-order-action', visible);
+  };
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  addEventListener('pageshow', update);
+  update();
+})();
+
+/* Cinta de reseñas del inicio */
+(() => {
+  const pista = document.querySelector('.resenas__pista');
+  if (!pista || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // se duplica una vez para que el bucle no tenga saltos; las copias no las leen los lectores de pantalla
+  [...pista.children].forEach(n => { const c = n.cloneNode(true); c.setAttribute('aria-hidden', 'true'); pista.appendChild(c); });
+  // misma velocidad en cualquier pantalla (unos 40 px por segundo)
+  const ajustar = () => pista.style.setProperty('--dur', Math.round(pista.scrollWidth / 2 / 40) + 's');
+  ajustar(); addEventListener('resize', ajustar);
+})();
+
+/* Galería: filtros */
+(() => {
+  const botones = document.querySelectorAll('.galeria__filtro');
+  const fotos = document.querySelectorAll('.galeria__foto');
+  if (!botones.length) return;
+  botones.forEach(b => b.addEventListener('click', () => {
+    const f = b.dataset.filtro;
+    botones.forEach(x => { const on = x === b; x.classList.toggle('is-activo', on); x.setAttribute('aria-pressed', String(on)); });
+    fotos.forEach(el => {
+      const ver = f === 'todo' || el.dataset.cat === f;
+      el.hidden = !ver;
+      el.dataset.zoom = ver ? 'galeria' : 'galeria-oculta';
+    });
+  }));
+})();
+
+/* Galería: cintas que aceleran con el scroll y rejilla bento */
+(() => {
+  const filas = document.querySelectorAll('.gv__fila');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (filas.length && !reduce) {
+    const datos = [...filas].map(fila => {
+      const pista = fila.querySelector('.gv__pista');
+      [...pista.children].forEach(n => { const c = n.cloneNode(true); c.classList.add('is-clone'); c.setAttribute('aria-hidden', 'true'); pista.appendChild(c); });
+      return { fila, pista, dir: +fila.dataset.sentido, x: 0, arrastre: null };
+    });
+    let ultimoY = scrollY, empuje = 0, antes = performance.now();
+    addEventListener('scroll', () => { empuje = Math.min(empuje + Math.abs(scrollY - ultimoY) * 0.9, 900); ultimoY = scrollY; }, { passive: true });
+    const paso = t => {
+      const dt = Math.min(0.05, (t - antes) / 1000); antes = t;
+      empuje *= Math.pow(0.04, dt);                       // el empujón del scroll se frena poco a poco
+      datos.forEach(d => {
+        const mitad = d.pista.scrollWidth / 2;
+        if (!d.arrastre) d.x += d.dir * (34 + empuje) * dt;
+        d.x = ((d.x % mitad) - mitad) % mitad;            // siempre entre -mitad y 0: bucle sin saltos
+        d.pista.style.transform = `translate3d(${d.x}px,0,0)`;
+      });
+      requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
+    // arrastrar con el ratón o el dedo; si apenas se mueve, cuenta como toque y abre la foto
+    datos.forEach(d => {
+      d.fila.addEventListener('pointerdown', e => { d.arrastre = { x0: e.clientX, xIni: d.x, movido: false }; d.fila.setPointerCapture(e.pointerId); d.fila.classList.add('is-arrastrando'); });
+      d.fila.addEventListener('pointermove', e => { if (!d.arrastre) return; const dx = e.clientX - d.arrastre.x0; if (Math.abs(dx) > 6) d.arrastre.movido = true; d.x = d.arrastre.xIni + dx; });
+      const soltar = e => {
+        if (!d.arrastre) return;
+        const movido = d.arrastre.movido; d.arrastre = null; d.fila.classList.remove('is-arrastrando');
+        if (!movido && e.type === 'pointerup') {
+          const bajo = document.elementsFromPoint(e.clientX, e.clientY).find(el => el.classList && el.classList.contains('gv__foto'));
+          if (bajo) { const src = bajo.querySelector('img').getAttribute('src'); const orig = bajo.classList.contains('is-clone') ? d.pista.querySelector('.gv__foto:not(.is-clone) img[src="' + src + '"]')?.closest('.gv__foto') : bajo; (orig || bajo).click(); }
+        }
+      };
+      d.fila.addEventListener('pointerup', soltar); d.fila.addEventListener('pointercancel', soltar);
+      d.fila.addEventListener('click', e => { if (e.target.closest('.gv__fila') && e.isTrusted) e.stopPropagation(); }, true);
+    });
+  }
+
+  // rejilla bento: el patrón de tamaños se recoloca con las fotos visibles; al filtrar entran una tras otra
+  const rejilla = document.querySelector('.galeria__rejilla');
+  if (!rejilla) return;
+  const patron = ['b-grande', '', 'b-alta', '', '', 'b-ancha', '', '', 'b-alta', '', 'b-ancha', ''];
+  const aplicar = animar => {
+    const vis = [...rejilla.children].filter(f => !f.hidden);
+    vis.forEach((f, i) => {
+      f.classList.remove('b-grande', 'b-alta', 'b-ancha', 'is-entrando');
+      const c = patron[i % patron.length]; if (c) f.classList.add(c);
+      if (animar && !reduce) { f.style.setProperty('--i', Math.min(i, 16)); void f.offsetWidth; f.classList.add('is-entrando'); }
+    });
+  };
+  aplicar(false);
+  document.querySelectorAll('.galeria__filtro').forEach(b => b.addEventListener('click', () => setTimeout(() => aplicar(true), 0)));
+})();
+
+/* Encargos: opciones a la vista (botones), sin listas desplegables; el <select> real sigue debajo para el formulario */
+(() => {
+  const selects = document.querySelectorAll('#orderForm select');
+  if (!selects.length) return;
+  selects.forEach(sel => {
+    sel.classList.add('opc__real'); sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true');
+    const etiqueta = document.querySelector('label[for="' + sel.id + '"]');
+    const caja = document.createElement('div'); caja.className = 'opc';
+    caja.setAttribute('role', 'radiogroup'); if (etiqueta) { etiqueta.id = etiqueta.id || sel.id + '-lbl'; caja.setAttribute('aria-labelledby', etiqueta.id); }
+    sel.after(caja);
+    const grupos = [...sel.querySelectorAll('optgroup')];
+    const elegir = o => { sel.value = o.value; sel.dispatchEvent(new Event('change', { bubbles: true })); pintar(); };
+    const chip = o => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'opc__chip'; b.setAttribute('role', 'radio');
+      b.textContent = o.textContent; b.dataset.v = o.value;
+      b.addEventListener('click', () => elegir(o));
+      return b;
+    };
+    let filas, tabs = null;
+    if (grupos.length) {
+      // primero el tipo (Tartas, Queques…), luego sus opciones
+      tabs = document.createElement('div'); tabs.className = 'opc__tipos';
+      filas = grupos.map(g => {
+        const t = document.createElement('button'); t.type = 'button'; t.className = 'opc__tipo'; t.textContent = g.label;
+        tabs.appendChild(t);
+        const fila = document.createElement('div'); fila.className = 'opc__fila';
+        [...g.children].forEach(o => fila.appendChild(chip(o)));
+        t.addEventListener('click', () => mostrar(g));
+        return { g, t, fila };
+      });
+      caja.appendChild(tabs); filas.forEach(f => caja.appendChild(f.fila));
+    } else {
+      const fila = document.createElement('div'); fila.className = 'opc__fila is-visible';
+      [...sel.options].filter(o => o.value !== '').forEach(o => fila.appendChild(chip(o)));
+      caja.appendChild(fila);
+    }
+    const mostrar = g => filas.forEach(f => { const on = f.g === g; f.fila.classList.toggle('is-visible', on); f.t.classList.toggle('is-activo', on); f.t.setAttribute('aria-pressed', String(on)); });
+    function pintar() {
+      caja.querySelectorAll('.opc__chip').forEach(b => { const on = b.dataset.v === sel.value && sel.value !== ''; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; });
+      if (!caja.querySelector('.opc__chip[aria-checked="true"]')) { const p = caja.querySelector('.opc__fila.is-visible .opc__chip') || caja.querySelector('.opc__chip'); if (p) p.tabIndex = 0; }
+    }
+    // flechas para moverse entre opciones de la misma fila (como un grupo de radios)
+    caja.addEventListener('keydown', e => {
+      const b = e.target.closest('.opc__chip'); if (!b) return;
+      const hermanos = [...b.parentNode.children]; const k = hermanos.indexOf(b);
+      const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (d) { e.preventDefault(); const n = hermanos[(k + d + hermanos.length) % hermanos.length]; n.focus(); n.click(); }
+    });
+    if (filas) { const o = sel.options[sel.selectedIndex]; mostrar(o && o.parentNode.tagName === 'OPTGROUP' ? o.parentNode : grupos[0]); }
+    sel.addEventListener('change', pintar);
+    pintar();
+  });
+})();
+
+/* Encargos: el tamaño aparece en tartas (normal o grande) y cajas (pequeña o grande) */
+(() => {
+  const tipo = document.getElementById('f-tarta'), tam = document.getElementById('f-tamano');
+  if (!tipo || !tam) return;
+  const campo = tam.closest('.field');
+  const primera = tam.options[0];
+  const ajustar = () => {
+    const aplica = tipo.value === 'Tartas' || tipo.value === 'Cajas';
+    const txt = tipo.value === 'Cajas' ? 'Pequeña' : 'Normal';
+    if (primera.value !== txt) {
+      const chip = campo.querySelector('.opc__chip[data-v="' + primera.value + '"]');
+      primera.value = txt; primera.textContent = txt;
+      if (chip) { chip.dataset.v = txt; chip.textContent = txt; }
+    }
+    campo.hidden = !aplica; tam.disabled = !aplica;   // desactivado: no se envía en el mensaje
+  };
+  tipo.addEventListener('change', ajustar);
+  ajustar();
+})();
+
+/* Encargos: calendario propio con el estilo de Mimosa (se abre tocando todo el campo) */
+(() => {
+  const input = document.getElementById('f-fecha');
+  if (!input) return;
+  const campo = input.closest('.field');
+  input.classList.add('opc__real'); input.tabIndex = -1; input.setAttribute('aria-hidden', 'true');
+  const lbl = campo.querySelector('label'); if (lbl) lbl.htmlFor = 'f-fecha-btn';
+  const caja = document.createElement('div'); caja.className = 'cal';
+  caja.innerHTML = '<button type="button" class="cal__campo" id="f-fecha-btn" aria-haspopup="dialog" aria-expanded="false"><span class="cal__valor">Elige un día</span><span class="cal__icono" aria-hidden="true"></span></button>'
+    + '<div class="cal__panel" role="dialog" aria-label="Elegir fecha" tabindex="-1"><div class="cal__cab"><button type="button" class="cal__nav" data-d="-1" aria-label="Mes anterior">‹</button><p class="cal__mes" aria-live="polite"></p><button type="button" class="cal__nav" data-d="1" aria-label="Mes siguiente">›</button></div>'
+    + '<div class="cal__semana" aria-hidden="true"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div><div class="cal__dias" role="grid"></div>'
+    + '<p class="cal__nota">Abrimos de miércoles a domingo. Encargos con 3 días de antelación.</p></div>';
+  input.after(caja);
+  const btn = caja.querySelector('.cal__campo'), panel = caja.querySelector('.cal__panel'), dias = caja.querySelector('.cal__dias'), mesTxt = caja.querySelector('.cal__mes');
+  const hoy = new Date(); hoy.setHours(12, 0, 0, 0);
+  const minimo = new Date(hoy); minimo.setDate(minimo.getDate() + 3);
+  const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  const abre = d => d.getDay() >= 3 || d.getDay() === 0;           // miércoles a domingo
+  const valido = d => d >= minimo && abre(d);
+  let vista = new Date(minimo.getFullYear(), minimo.getMonth(), 1, 12);
+  let foco = null;
+  const pintar = () => {
+    mesTxt.innerHTML = vista.toLocaleDateString('es-ES', { month: 'long' }) + ' <small>' + vista.getFullYear() + '</small>';
+    caja.querySelector('[data-d="-1"]').disabled = vista <= new Date(minimo.getFullYear(), minimo.getMonth(), 1, 12);
+    dias.innerHTML = '';
+    const primero = (vista.getDay() + 6) % 7;                       // lunes = 0
+    for (let k = 0; k < primero; k++) dias.appendChild(document.createElement('span'));
+    const total = new Date(vista.getFullYear(), vista.getMonth() + 1, 0).getDate();
+    for (let n = 1; n <= total; n++) {
+      const d = new Date(vista.getFullYear(), vista.getMonth(), n, 12);
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'cal__dia'; b.textContent = n; b.dataset.v = iso(d);
+      b.setAttribute('aria-label', d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }));
+      if (!valido(d)) { b.disabled = true; if (!abre(d)) b.classList.add('es-cerrado'); }
+      if (iso(d) === iso(hoy)) b.classList.add('es-hoy');
+      if (input.value === b.dataset.v) b.setAttribute('aria-pressed', 'true');
+      b.tabIndex = -1;
+      b.addEventListener('click', () => elegir(d));
+      dias.appendChild(b);
+    }
+    const objetivo = dias.querySelector('.cal__dia[aria-pressed="true"]') || dias.querySelector('.cal__dia:not(:disabled)');
+    if (objetivo) objetivo.tabIndex = 0;
+  };
+  const abrir = () => { caja.classList.add('is-abierto'); btn.setAttribute('aria-expanded', 'true'); if (input.value) { const v = new Date(input.value + 'T12:00'); vista = new Date(v.getFullYear(), v.getMonth(), 1, 12); } pintar(); panel.focus({ preventScroll: true }); };
+  const cerrar = (volver) => { caja.classList.remove('is-abierto'); btn.setAttribute('aria-expanded', 'false'); if (volver) btn.focus(); };
+  const elegir = d => {
+    input.value = iso(d); input.dispatchEvent(new Event('change', { bubbles: true }));
+    caja.querySelector('.cal__valor').textContent = d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+    btn.classList.add('tiene-valor'); cerrar(true);
+  };
+  btn.addEventListener('click', () => caja.classList.contains('is-abierto') ? cerrar(true) : abrir());
+  caja.querySelectorAll('.cal__nav').forEach(n => n.addEventListener('click', () => { vista = new Date(vista.getFullYear(), vista.getMonth() + +n.dataset.d, 1, 12); pintar(); }));
+  dias.addEventListener('keydown', e => {
+    const b = e.target.closest('.cal__dia'); if (!b) return;
+    const mov = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 7, ArrowUp: -7 }[e.key];
+    if (mov) {
+      e.preventDefault();
+      const todos = [...dias.querySelectorAll('.cal__dia')]; let k = todos.indexOf(b) + mov;
+      while (todos[k] && todos[k].disabled) k += Math.sign(mov);
+      if (todos[k]) { b.tabIndex = -1; todos[k].tabIndex = 0; todos[k].focus(); }
+    }
+  });
+  panel.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); cerrar(true); return; }
+    if (e.target === panel && /^Arrow/.test(e.key)) { e.preventDefault(); const d0 = dias.querySelector('.cal__dia[tabindex="0"]'); if (d0) d0.focus(); }
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.cal')) cerrar(false); });
+  pintar();
+})();
+
+/* Fondo: crema o blanco (conmutador del pie, se recuerda en este navegador) */
+(() => {
+  const btns = document.querySelectorAll('.fondo-sel button');
+  if (!btns.length) return;
+  const pintar = () => { const v = document.documentElement.dataset.fondo === 'blanco' ? 'blanco' : 'actual'; btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.fondo === v))); };
+  btns.forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.fondo === 'blanco') document.documentElement.dataset.fondo = 'blanco'; else delete document.documentElement.dataset.fondo;
+    try { localStorage.setItem('mimosa-fondo', b.dataset.fondo); } catch (e) {}
+    pintar();
+  }));
+  pintar();
 })();

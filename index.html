@@ -17,9 +17,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cutive&family=Mr+De+Haviland&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261115134144">
-<link rel="stylesheet" href="css/marca.css?v=20261115134144">
+<link rel="stylesheet" href="css/site.css?v=20261122135153">
+<link rel="stylesheet" href="css/marca.css?v=20261122135153">
+<script>try{if(localStorage.getItem("mimosa-fondo")==="blanco")document.documentElement.dataset.fondo="blanco"}catch(e){}</script>
 
+<link rel="stylesheet" href="css/firma-buttons.css?v=20261122135153">
 </head>
 <body data-page="index">
 
@@ -27,14 +29,15 @@
   <div class="header__in">
     <a class="brand" href="index.html" aria-label="Mimosa Rustic Bakehouse, inicio"><span class="brand__logo" aria-hidden="true"></span><span class="brand__tag">Rustic Bakehouse</span></a>
     <nav class="nav" aria-label="Principal">
-      <a href="index.html" aria-current="page"><span>Inicio</span><span class="nav-ico nav-ico--flor" aria-hidden="true"></span></a>
-      <a href="carta.html"><span>La carta</span><svg class="nav-ico nav-ico--taza" viewBox="0 0 24 24" aria-hidden="true"><path class="vapor" d="M9.5 2.5c-1.2 1.6 1.2 2.6 0 4.4"/><path class="vapor v2" d="M13.5 2.5c-1.2 1.6 1.2 2.6 0 4.4"/><path d="M4.5 9.5h12.5v4.2a6.2 6.2 0 0 1-12.5 0z" fill="#8FABBA"/><path d="M17 11h1.4a2.6 2.6 0 0 1 0 5.2H16.2" fill="none" stroke="#8FABBA" stroke-width="2"/><path d="M3 21h15.5" stroke="#E9E2D4" stroke-width="1.6" stroke-linecap="round"/></svg></a>
-      <a href="nosotros.html"><span>Nosotros</span><svg class="nav-ico nav-ico--corazon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.4A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.8c0 5.8-7.5 10.4-7.5 10.4z" fill="#BE7B65"/></svg></a>
-      <a href="eventos.html"><span>Eventos y talleres</span><svg class="nav-ico nav-ico--tarta" viewBox="0 0 24 24" aria-hidden="true"><path class="llama" d="M12 1.8c1.7 1.9 1.7 3.6 0 4.5-1.7-.9-1.7-2.6 0-4.5z" fill="#DDC47C"/><rect x="11.2" y="6.6" width="1.6" height="5" rx=".6" fill="#8FABBA"/><rect x="4" y="11.6" width="16" height="8.6" rx="2.2" fill="#BE7B65"/><path d="M4.2 14.6c1.9 1.6 3.9 1.6 5.8 0s3.9-1.6 5.8 0 3 1.1 4 .2" fill="none" stroke="#E9E2D4" stroke-width="1.4" stroke-linecap="round"/></svg></a>
-      <a href="visitanos.html"><span>Visítanos</span><svg class="nav-ico nav-ico--pin" viewBox="0 0 24 24" aria-hidden="true"><ellipse class="sombra" cx="12" cy="21.6" rx="3.6" ry="1" fill="#E9E2D4" opacity=".35"/><path d="M12 20.4s6.8-6 6.8-11.6a6.8 6.8 0 0 0-13.6 0c0 5.6 6.8 11.6 6.8 11.6z" fill="#DDC47C"/><circle cx="12" cy="8.9" r="2.6" fill="#F3EEE4"/></svg></a>
-      <a href="preguntas.html"><span>Preguntas</span><svg class="nav-ico nav-ico--chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4.5h17v11.5H10l-4.4 4v-4H3.5z" fill="#8FABBA"/><circle class="p p1" cx="8" cy="10.3" r="1.35" fill="#F3EEE4"/><circle class="p p2" cx="12" cy="10.3" r="1.35" fill="#F3EEE4"/><circle class="p p3" cx="16" cy="10.3" r="1.35" fill="#F3EEE4"/></svg></a>
+      <a href="index.html" aria-current="page"><span>Inicio</span></a>
+      <a href="carta.html"><span>La carta</span></a>
+      <a href="nosotros.html"><span>Nosotros</span></a>
+      <a href="eventos.html"><span>Eventos y talleres</span></a>
+      <a href="galeria.html"><span>Galería</span></a>
+      <a href="visitanos.html"><span>Visítanos</span></a>
+      <a href="preguntas.html"><span>Preguntas</span></a>
     </nav>
-    <a class="btn" href="carta.html#encargos" data-wa="Hola Mimosa, me gustaría encargar una tarta.">Encargar una tarta</a>
+    <a class="firma-btn firma-btn--burdeos" href="carta.html#encargos" data-wa="Hola Mimosa, me gustaría encargar una tarta."><span class="firma-btn__mark" aria-hidden="true"></span><span class="firma-btn__label">Encargar una tarta</span><span class="firma-btn__arrow" aria-hidden="true">→</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobileMenu"><span>Menú</span><i></i></button>
   </div>
 </header>
@@ -45,6 +48,7 @@
     <a class="big" href="carta.html">La carta</a>
     <a class="big" href="nosotros.html">Nosotros</a>
     <a class="big" href="eventos.html">Eventos</a>
+    <a class="big" href="galeria.html">Galería</a>
     <a class="big" href="visitanos.html">Visítanos</a>
     <a class="big" href="preguntas.html">Preguntas</a>
   </nav>
@@ -60,7 +64,7 @@
       <path d="M14 15 Q14 10 19 10 H89 Q94 10 94 15 L88 77 Q86 92 71 92 H37 Q22 92 20 77 Z" fill="#8FABBA"/>
       <path d="M20.5 70 H87.5" stroke="#BE7B65" stroke-width="3"/>
       <path d="M21.5 76 H86.8" stroke="#DDC47C" stroke-width="2"/>
-      <image href="img/marca/logotipo-crema.svg?v=20261115134144" x="25" y="36" width="58" height="12.2"/>
+      <image href="img/marca/logotipo-crema.svg?v=20261122135153" x="25" y="36" width="58" height="12.2"/>
       <ellipse cx="54" cy="13.5" rx="38" ry="5" fill="#572326"/>
       <ellipse cx="54" cy="12.5" rx="39.5" ry="5.6" fill="none" stroke="#7a97a6" stroke-width="2.5"/>
       <circle class="cafe-boca" cx="54" cy="12" r="1" fill="none"/>
@@ -69,59 +73,21 @@
   <div class="hero-marca__in">
     <h1 class="sr-only">Mimosa Rustic Bakehouse</h1>
     <div class="vierte" aria-hidden="true">
-      <span class="deco ilus ilus--flor-1 c-melocoton" data-at=".16" style="--x:15%;--y:-78%;--w:13%;--r:-12deg"></span>
-      <span class="deco ilus ilus--isotipo c-oro" data-at=".52" style="--x:52%;--y:-66%;--w:7.5%;--r:8deg"></span>
-      <span class="deco ilus ilus--ramita c-melocoton" data-at=".66" style="--x:66%;--y:88%;--w:7%;--r:-28deg"></span>
-      <span class="deco ilus ilus--flor-2 c-azul" data-at=".86" style="--x:86%;--y:-86%;--w:12%;--r:14deg"></span>
-      <span class="deco ilus ilus--flor-3 c-melocoton" data-at=".98" style="--x:101%;--y:38%;--w:7%;--r:-10deg"></span>
+      <span class="deco ilus ilus--flor-1 c-melocoton" data-at=".16" style="--x:15%;--y:-78%;--w:11%;--r:-12deg"></span>
+      <span class="deco ilus ilus--flor-2 c-azul" data-at=".86" style="--x:88%;--y:-80%;--w:10%;--r:14deg"></span>
       <span class="vierte__logo"></span>
       <i class="vierte__gota g1"></i><i class="vierte__gota g2"></i><i class="vierte__gota g3"></i><i class="vierte__gota g4"></i>
     </div>
     <p class="cafe-lema">hecho con mucho mimo</p>
     <div class="cafe-ctas ilu-fila">
-      <a class="ilu-btn" href="carta.html"><img src="img/botones/carta.webp?v=20261115134144" data-anim="img/botones/carta-anim.webp?v=20261115134144" alt="Ver la carta" width="480" height="320"></a>
-      <a class="ilu-btn" href="visitanos.html"><img src="img/botones/visitanos.webp?v=20261115134144" data-anim="img/botones/visitanos-anim.webp?v=20261115134144" alt="Visítanos" width="480" height="320"></a>
+      <a class="firma-btn firma-btn--azul" href="carta.html" aria-label="Ver la carta"><span class="firma-btn__mark" aria-hidden="true"></span><span class="firma-btn__label">Ver la carta</span><span class="firma-btn__arrow" aria-hidden="true">→</span></a>
+      <a class="firma-btn firma-btn--azul firma-btn--outline" href="visitanos.html" aria-label="Visítanos"><span class="firma-btn__mark" aria-hidden="true"></span><span class="firma-btn__label">Visítanos</span></a>
     </div>
   </div>
   <div class="cafe-deco" aria-hidden="true">
-    <span class="deco-fin deco-lineas c-melocoton"></span>
-    <span class="deco-fin ilus ilus--flor-1 c-azul" style="--d:.15s"></span>
     <span class="deco-fin ilus ilus--ramita c-burdeos" style="--d:.3s"></span>
-    <span class="deco-fin ilus ilus--flor-2 c-melocoton" style="--d:.45s"></span>
-    <span class="deco-fin deco-mancha c-burdeos" style="--d:.1s"></span>
   </div>
   <span class="scroll-cue" aria-hidden="true"></span>
-</section>
-
-<div class="ribbon" aria-hidden="true"><div class="ribbon__track"><span class="ribbon__logo c-melocoton"></span><span class="ribbon__logo c-azul"></span><span class="ribbon__logo c-oro"></span><span class="ribbon__logo c-melocoton"></span><span class="ribbon__logo c-azul"></span><span class="ribbon__logo c-oro"></span><span class="ribbon__logo c-melocoton"></span><span class="ribbon__logo c-azul"></span><span class="ribbon__logo c-oro"></span><span class="ribbon__logo c-melocoton"></span><span class="ribbon__logo c-azul"></span><span class="ribbon__logo c-oro"></span><span class="ribbon__logo c-melocoton"></span><span class="ribbon__logo c-azul"></span><span class="ribbon__logo c-oro"></span><span class="ribbon__logo c-melocoton"></span><span class="ribbon__logo c-azul"></span><span class="ribbon__logo c-oro"></span><span class="ribbon__logo c-melocoton"></span><span class="ribbon__logo c-azul"></span><span class="ribbon__logo c-oro"></span><span class="ribbon__logo c-melocoton"></span><span class="ribbon__logo c-azul"></span><span class="ribbon__logo c-oro"></span><span class="ribbon__logo c-melocoton"></span><span class="ribbon__logo c-azul"></span><span class="ribbon__logo c-oro"></span><span class="ribbon__logo c-melocoton"></span><span class="ribbon__logo c-azul"></span><span class="ribbon__logo c-oro"></span><span class="ribbon__logo c-melocoton"></span><span class="ribbon__logo c-azul"></span><span class="ribbon__logo c-oro"></span><span class="ribbon__logo c-melocoton"></span><span class="ribbon__logo c-azul"></span><span class="ribbon__logo c-oro"></span></div></div>
-
-<section class="mesa" aria-label="Siéntate a la mesa">
-  <div class="mesa__in">
-    <p class="mesa__hola" data-reveal>siéntate, que ya te lo traemos</p>
-    <span class="mesa__servilleta" aria-hidden="true" data-reveal style="--fx:-60vw;--fy:10vh;--fr:-40deg;--r:-9deg;--d:.05s"></span>
-    <a class="mesa__obj mesa__taza" href="carta.html#cafe" data-reveal style="--fx:-70vw;--fy:-10vh;--fr:-60deg;--r:6deg;--d:.15s">
-      <span class="mesa__plato"><span class="mesa__cafe"><img src="img/mesa/taza.webp?v=20261115134144" alt="Café con leche con latte art visto desde arriba" decoding="async"></span></span>
-      <span class="mesa__nota">el café <span class="arr">→</span></span>
-    </a>
-    <a class="mesa__obj mesa__cookies" href="carta.html#cookies" data-reveal style="--fx:70vw;--fy:-20vh;--fr:50deg;--r:-4deg;--d:.3s">
-      <img src="img/mesa/cookies.webp?v=20261115134144" alt="Plato de cookies recién horneadas visto desde arriba" decoding="async">
-      <span class="mesa__nota">recién horneadas <span class="arr">→</span></span>
-    </a>
-    <a class="mesa__obj mesa__carta" href="carta.html" data-reveal style="--fx:10vw;--fy:70vh;--fr:-30deg;--r:-3deg;--d:.45s">
-      <span class="mesa__carta-cab">Mimosa · la carta</span>
-      <span class="mesa__carta-lista">
-        <span><b>Cookies</b><i></i><em>y brownies</em></span>
-        <span><b>Tartas</b><i></i><em>por porciones</em></span>
-        <span><b>Bollería</b><i></i><em>recién hecha</em></span>
-        <span><b>Café</b><i></i><em>y bebidas</em></span>
-      </span>
-      <span class="mesa__carta-pie">ver la carta completa →</span>
-    </a>
-    <span class="ilus ilus--ramita c-burdeos mesa__flor m1" aria-hidden="true" data-reveal style="--fx:40vw;--fy:60vh;--fr:90deg;--r:-32deg;--d:.6s"></span>
-    <span class="ilus ilus--flor-1 c-melocoton mesa__flor m2" aria-hidden="true" data-reveal style="--fx:-30vw;--fy:50vh;--fr:-120deg;--r:12deg;--d:.7s"></span>
-    <span class="ilus ilus--flor-3 c-azul mesa__flor m3" aria-hidden="true" data-reveal style="--fx:30vw;--fy:-40vh;--fr:140deg;--r:-6deg;--d:.75s"></span>
-    <i class="mesa__miga a" aria-hidden="true"></i><i class="mesa__miga b" aria-hidden="true"></i><i class="mesa__miga c" aria-hidden="true"></i>
-  </div>
 </section>
 
 <div class="ribbon" aria-hidden="true"><div class="ribbon__track"><span class="ribbon__logo c-melocoton"></span><span class="ribbon__logo c-azul"></span><span class="ribbon__logo c-oro"></span><span class="ribbon__logo c-melocoton"></span><span class="ribbon__logo c-azul"></span><span class="ribbon__logo c-oro"></span><span class="ribbon__logo c-melocoton"></span><span class="ribbon__logo c-azul"></span><span class="ribbon__logo c-oro"></span><span class="ribbon__logo c-melocoton"></span><span class="ribbon__logo c-azul"></span><span class="ribbon__logo c-oro"></span><span class="ribbon__logo c-melocoton"></span><span class="ribbon__logo c-azul"></span><span class="ribbon__logo c-oro"></span><span class="ribbon__logo c-melocoton"></span><span class="ribbon__logo c-azul"></span><span class="ribbon__logo c-oro"></span><span class="ribbon__logo c-melocoton"></span><span class="ribbon__logo c-azul"></span><span class="ribbon__logo c-oro"></span><span class="ribbon__logo c-melocoton"></span><span class="ribbon__logo c-azul"></span><span class="ribbon__logo c-oro"></span><span class="ribbon__logo c-melocoton"></span><span class="ribbon__logo c-azul"></span><span class="ribbon__logo c-oro"></span><span class="ribbon__logo c-melocoton"></span><span class="ribbon__logo c-azul"></span><span class="ribbon__logo c-oro"></span><span class="ribbon__logo c-melocoton"></span><span class="ribbon__logo c-azul"></span><span class="ribbon__logo c-oro"></span><span class="ribbon__logo c-melocoton"></span><span class="ribbon__logo c-azul"></span><span class="ribbon__logo c-oro"></span></div></div>
@@ -129,7 +95,6 @@
 <section class="section que-es">
   <div class="wrap que-es__grid">
     <div class="que-es__panel" data-reveal>
-      <p class="label">¿Qué es Mimosa?</p>
       <p class="big">Una repostería artesanal que nace del cariño por el trabajo hecho con mimo, el cuidado por los detalles y las ganas de crear momentos para recordar.</p>
       <p>Inspirada en la flor que le da nombre, Mimosa representa la calma, la autenticidad y la belleza de lo imperfecto. Un rincón en la Plaza de los Cocoteros con tartas, cookies y buen café para quedarse un rato.</p>
       <a class="link" href="nosotros.html">Conoce nuestra historia →</a>
@@ -148,14 +113,14 @@
       <div>
         <h2 class="h2 with-deco" data-reveal>lo que sale<br>del horno<span class="ilus ilus--flor-2 c-melocoton deco-title" aria-hidden="true"></span></h2>
       </div>
-      <a class="ilu-btn" href="carta.html" data-reveal><img src="img/botones/menu.webp?v=20261115134144" data-anim="img/botones/menu-anim.webp?v=20261115134144" alt="Ver la carta completa" width="480" height="320" loading="lazy"></a>
+      <a class="firma-btn firma-btn--oro" href="carta.html" data-reveal="" aria-label="Ver la carta completa"><span class="firma-btn__mark" aria-hidden="true"></span><span class="firma-btn__label">Ver la carta completa</span><span class="firma-btn__arrow" aria-hidden="true">→</span></a>
     </div>
   </div>
   <div class="wrap">
     <div class="vitrina" data-reveal>
       <div class="vitrina__luz" aria-hidden="true"></div>
       <div class="vitrina__balda">
-      <a class="vit" href="carta.html#cookies" style="--tr:-3deg"><span class="vit__foto"><img src="img/cookies-brownies.jpg" alt="Cookies y brownies" loading="lazy"></span><span class="vit__eti"><b>Cookies y brownies</b><small>Chocolate con sal, chocolate y galletas…</small></span></a>
+      <a class="vit" href="carta.html#cookies" style="--tr:-3deg"><span class="vit__foto"><img src="img/cookies-brownies.jpg" alt="Cookies y brownies" loading="lazy"></span><span class="vit__eti"><b>Cookies y brownies</b><small>Chocolate con sal, red velvet, Nutella…</small></span></a>
       <a class="vit" href="carta.html#cookies" style="--tr:2deg"><span class="vit__foto"><img src="img/cookies-pistacho.jpg" alt="Cookies de pistacho y chocolate" loading="lazy"></span><span class="vit__eti"><b>Cookies de pistacho</b><small>Verdes, con pistacho picado.</small></span></a>
       <a class="vit" href="carta.html#tartas" style="--tr:-1.5deg"><span class="vit__foto"><img src="img/tarta-queso.jpg" alt="Porciones de tarta de queso" loading="lazy"></span><span class="vit__eti"><b>Tarta de queso</b><small>Cremosa, tostada por arriba.</small></span></a>
       <a class="vit" href="carta.html#tartas" style="--tr:3deg"><span class="vit__foto"><img src="img/queque-limon.jpg" alt="Queque de limón y romero con flores" loading="lazy"></span><span class="vit__eti"><b>Queque de limón y romero</b><small>El favorito de la casa.</small></span></a>
@@ -175,11 +140,10 @@
   <div class="wrap split">
     <div class="framed framed--rayas-melocoton"><div class="ph ph--45" data-reveal="img"><img src="img/julia.jpg" alt="Julia, fundadora de Mimosa, en un market" loading="lazy"></div></div>
     <div>
-      <p class="label" data-reveal>Nosotros</p>
       <h2 class="h2" data-reveal>Detrás de Mimosa<br>está <em class="firma">Julia</em></h2>
       <p data-reveal>Antes de tener casa propia, Mimosa pasó dos años horneando para markets, eventos y encargos. La pasión por la pastelería empezó con una maestra que le enseñó las bases y a respetar el oficio.</p>
       <p data-reveal>Hoy ese mimo tiene un sitio fijo: un local lleno de luz, flores y cosas ricas en el sur de Gran Canaria.</p>
-      <a class="ilu-btn" href="nosotros.html" data-reveal><img src="img/botones/nuestra-historia.webp?v=20261115134144" data-anim="img/botones/nuestra-historia-anim.webp?v=20261115134144" alt="Nuestra historia" width="480" height="320" loading="lazy"></a>
+      <a class="firma-btn firma-btn--melocoton" href="nosotros.html" data-reveal="" aria-label="Nuestra historia"><span class="firma-btn__mark" aria-hidden="true"></span><span class="firma-btn__label">Nuestra historia</span><span class="firma-btn__arrow" aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -189,12 +153,11 @@
     <div class="order__img"><figure class="ph ph--45 zoom" data-zoom="home-encargo" data-reveal="img"><img src="img/tarta-40.jpg" alt="Tarta de cumpleaños decorada con flores y velas" loading="lazy"></figure>
     </div>
     <div>
-      <p class="label" data-reveal>Encargos</p>
       <h2 class="h2" data-reveal style="margin:16px 0 22px">¿Celebras algo?<br>Te hacemos <em>la tarta</em></h2>
       <p data-reveal>Tartas para cumpleaños, bodas y bautizos, cestas regalo y mesas dulces. Escríbenos por WhatsApp y la diseñamos contigo.</p>
       <div class="hero-ctas" style="justify-content:flex-start;margin-top:30px" data-reveal>
-        <a class="ilu-btn" href="carta.html#encargos" data-wa="Hola Mimosa, me gustaría encargar una tarta."><img src="img/botones/encargar-tarta.webp?v=20261115134144" data-anim="img/botones/encargar-tarta-anim.webp?v=20261115134144" alt="Encargar una tarta por WhatsApp" width="480" height="320" loading="lazy"></a>
-        <a class="btn btn--ghost" href="carta.html#encargos">Ver opciones</a>
+        <a class="firma-btn firma-btn--burdeos" href="carta.html#encargos" data-wa="Hola Mimosa, me gustaría encargar una tarta." aria-label="Encargar una tarta por WhatsApp"><span class="firma-btn__mark" aria-hidden="true"></span><span class="firma-btn__label">Encargar una tarta</span><span class="firma-btn__arrow" aria-hidden="true">→</span></a>
+        <a class="firma-btn firma-btn--burdeos firma-btn--outline" href="carta.html#encargos"><span class="firma-btn__mark" aria-hidden="true"></span><span class="firma-btn__label">Ver opciones</span></a>
       </div>
       <div class="precios precios--mini" data-reveal>
         <p class="precios__tit">Encargos</p>
@@ -212,33 +175,92 @@
   </div>
 </section>
 
+<section class="section resenas" id="resenas" aria-label="Reseñas">
+  <div class="wrap">
+    <div class="resenas__cab">
+      <h2 class="h2" data-reveal>Lo que dicen<br>de <em>Mimosa</em></h2>
+      <p class="resenas__sub" data-reveal>Opiniones reales de quienes ya se han sentado a nuestra mesa, directamente de Google.</p>
+    </div>
+    <p class="resenas__nota" data-reveal><a class="g-nota" href="https://search.google.com/local/reviews?placeid=ChIJ3a3_-jFjPwwRS2mLYBhLaqs" target="_blank" rel="noopener" aria-label="Valoración 5,0 de 5 en Google: ver las reseñas"><svg class="g-nota__logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span class="g-nota__num">5,0</span><span class="g-nota__estrellas" aria-hidden="true">★★★★★</span></a></p>
+  </div>
+  <div class="resenas__cinta" aria-label="Algunas reseñas de Google">
+    <div class="resenas__pista">
+        <figure class="resena">
+          <span class="resena__estrellas" aria-label="5 de 5 estrellas">★★★★★</span>
+          <blockquote>“Exquisito desayuno y pastelería! Todo estaba buenísimo y suuper fresco. La cookie choco sal fue un show… crujiente por fuera, tierna por dentro.”</blockquote>
+          <figcaption><span class="resena__inicial c-melocoton" aria-hidden="true">V</span><span><b>Victoria D.</b><small>Reseña de Google</small></span></figcaption>
+        </figure>
+        <figure class="resena">
+          <span class="resena__estrellas" aria-label="5 de 5 estrellas">★★★★★</span>
+          <blockquote>“Sin duda la mejor cafetería del sur, por fin algo de calidad y con una atención excepcional.”</blockquote>
+          <figcaption><span class="resena__inicial c-azul" aria-hidden="true">J</span><span><b>Javier M.</b><small>Reseña de Google</small></span></figcaption>
+        </figure>
+        <figure class="resena">
+          <span class="resena__estrellas" aria-label="5 de 5 estrellas">★★★★★</span>
+          <blockquote>“Un local precioso os ha quedado!!! Atención súper cercana y agradable. Todo estaba riquísimo.”</blockquote>
+          <figcaption><span class="resena__inicial c-oro" aria-hidden="true">L</span><span><b>Laura E.</b><small>Reseña de Google</small></span></figcaption>
+        </figure>
+        <figure class="resena">
+          <span class="resena__estrellas" aria-label="5 de 5 estrellas">★★★★★</span>
+          <blockquote>“Años llevo esperando a tener algo así en el sur!! Estuvimos con una sonrisa desde que entramos hasta que salimos.”</blockquote>
+          <figcaption><span class="resena__inicial c-melocoton" aria-hidden="true">J</span><span><b>Jorge S.</b><small>Reseña de Google</small></span></figcaption>
+        </figure>
+        <figure class="resena">
+          <span class="resena__estrellas" aria-label="5 de 5 estrellas">★★★★★</span>
+          <blockquote>“El mejor Café de San Agustin, y muy simpatico!”</blockquote>
+          <figcaption><span class="resena__inicial c-azul" aria-hidden="true">E</span><span><b>Elke S.</b><small>Reseña de Google</small></span></figcaption>
+        </figure>
+        <figure class="resena">
+          <span class="resena__estrellas" aria-label="5 de 5 estrellas">★★★★★</span>
+          <blockquote>“Bastante acogedor y limpio… fácil sentirse cómodo durante la estancia.”</blockquote>
+          <figcaption><span class="resena__inicial c-oro" aria-hidden="true">C</span><span><b>Carmelo A.</b><small>Reseña de Google</small></span></figcaption>
+        </figure>
+        <figure class="resena">
+          <span class="resena__estrellas" aria-label="5 de 5 estrellas">★★★★★</span>
+          <blockquote>“The atmosphere is so appealing to the eyes, and not to mention the food was just as delicious. Above all the customer service was above and beyond.”</blockquote>
+          <figcaption><span class="resena__inicial c-melocoton" aria-hidden="true">J</span><span><b>JustChance</b><small>Reseña de Google</small></span></figcaption>
+        </figure>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="resenas__acciones" data-reveal>
+      <a class="firma-btn firma-btn--azul" href="https://search.google.com/local/reviews?placeid=ChIJ3a3_-jFjPwwRS2mLYBhLaqs" target="_blank" rel="noopener"><span class="firma-btn__mark" aria-hidden="true"></span><span class="firma-btn__label">Ver reseñas en Google</span><span class="firma-btn__arrow" aria-hidden="true">→</span></a>
+      <a class="firma-btn firma-btn--oro firma-btn--outline" href="https://search.google.com/local/writereview?placeid=ChIJ3a3_-jFjPwwRS2mLYBhLaqs" target="_blank" rel="noopener"><span class="firma-btn__mark" aria-hidden="true"></span><span class="firma-btn__label">Déjanos tu reseña</span></a>
+    </p>
+  </div>
+</section>
+
 <section class="section">
   <div class="wrap">
     <div class="section-head">
       <div><h2 class="h2" data-reveal>Mimosa<br>en <em>fotos</em></h2></div>
-      <a class="ilu-btn" href="https://www.instagram.com/mimosarusticbakery/" target="_blank" rel="noopener" data-reveal><img src="img/botones/instagram.webp?v=20261115134144" data-anim="img/botones/instagram-anim.webp?v=20261115134144" alt="Ver Mimosa en Instagram" width="480" height="320" loading="lazy"></a>
+      <a class="firma-btn firma-btn--azul" href="galeria.html" data-reveal=""><span class="firma-btn__mark" aria-hidden="true"></span><span class="firma-btn__label">Ver la galería completa</span><span class="firma-btn__arrow" aria-hidden="true">→</span></a>
     </div>
-    <div class="masonry">
-      <figure class="zoom" data-zoom="home" data-reveal><img src="img/brownies-frambuesa.jpg" alt="Brownies con frambuesas" loading="lazy"><figcaption>Brownies con frambuesas</figcaption></figure>
-      <figure class="zoom" data-zoom="home" data-reveal><img src="img/golf-mesa.jpg" alt="Mesa dulce en un torneo de golf" loading="lazy"><figcaption>Torneo de golf</figcaption></figure>
-      <figure class="zoom" data-zoom="home" data-reveal><img src="img/tarta-higos.jpg" alt="Tarta con higos y frutos rojos" loading="lazy"><figcaption>Tarta de higos</figcaption></figure>
-      <figure class="zoom" data-zoom="home" data-reveal><img src="img/taller-pintura.jpg" alt="Taller de pintura en talegas" loading="lazy"><figcaption>Taller de talegas</figcaption></figure>
-      <figure class="zoom" data-zoom="home" data-reveal><img src="img/market-rosa.jpg" alt="Puesto de Mimosa con mantel de rayas rosas en un market" loading="lazy"><figcaption>En el market</figcaption></figure>
-      <figure class="zoom" data-zoom="home" data-reveal><img src="img/cata-vino-mesa.jpg" alt="Noche de cata de vinos" loading="lazy"><figcaption>Noche de cata</figcaption></figure>
-      <figure class="zoom" data-zoom="home" data-reveal><img src="img/evento-globos.jpg" alt="Mesa dulce de cumpleaños" loading="lazy"><figcaption>Cumpleaños</figcaption></figure>
-      <figure class="zoom" data-zoom="home" data-reveal><img src="img/tarta-queso-horneada.jpg" alt="Tarta de queso recién horneada" loading="lazy"><figcaption>Tarta de queso</figcaption></figure>
-      <figure class="zoom" data-zoom="home" data-reveal><img src="img/cesta-regalo.jpg" alt="Cesta regalo con flores" loading="lazy"><figcaption>Cestas regalo</figcaption></figure>
-      <figure class="zoom" data-zoom="home" data-reveal><img src="img/cata-queso-mesa.jpg" alt="Cata de tarta de queso con clientes" loading="lazy"><figcaption>Cata de tarta de queso</figcaption></figure>
-      <figure class="zoom" data-zoom="home" data-reveal><img src="img/julia-decorando.jpg" alt="Decorando una tarta con flores" loading="lazy"><figcaption>Detalles con mimo</figcaption></figure>
-      <figure class="zoom" data-zoom="home" data-reveal><img src="img/market-sabado.jpg" alt="Mesa del market de los sábados" loading="lazy"><figcaption>Market de los sábados</figcaption></figure>
+    <div class="galeria-velocidad galeria-velocidad--inicio" aria-label="Algunas fotos de Mimosa">
+      <div class="gv__fila" data-sentido="-1">
+        <div class="gv__pista">
+          <figure class="zoom gv__foto" data-zoom="home"><img src="img/brownies-frambuesa.jpg" alt="Brownies con frambuesas" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="zoom gv__foto" data-zoom="home"><img src="img/golf-mesa.jpg" alt="Mesa dulce en un torneo de golf" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="zoom gv__foto" data-zoom="home"><img src="img/tarta-higos.jpg" alt="Tarta con higos y frutos rojos" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="zoom gv__foto" data-zoom="home"><img src="img/taller-pintura.jpg" alt="Taller de pintura en talegas" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="zoom gv__foto" data-zoom="home"><img src="img/market-rosa.jpg" alt="Puesto de Mimosa con mantel de rayas rosas en un market" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="zoom gv__foto" data-zoom="home"><img src="img/cata-vino-mesa.jpg" alt="Noche de cata de vinos" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="zoom gv__foto" data-zoom="home"><img src="img/evento-globos.jpg" alt="Mesa dulce de cumpleaños" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="zoom gv__foto" data-zoom="home"><img src="img/tarta-queso-horneada.jpg" alt="Tarta de queso recién horneada" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="zoom gv__foto" data-zoom="home"><img src="img/cesta-regalo.jpg" alt="Cesta regalo con flores" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="zoom gv__foto" data-zoom="home"><img src="img/cata-queso-mesa.jpg" alt="Cata de tarta de queso con clientes" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="zoom gv__foto" data-zoom="home"><img src="img/julia-decorando.jpg" alt="Decorando una tarta con flores" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="zoom gv__foto" data-zoom="home"><img src="img/market-sabado.jpg" alt="Mesa del market de los sábados" loading="lazy" decoding="async" draggable="false"></figure>
+        </div>
+      </div>
     </div>
+    <p class="galeria__mas" data-reveal><a class="firma-btn firma-btn--burdeos-azul" href="https://www.instagram.com/mimosarusticbakery/" target="_blank" rel="noopener" aria-label="Ver Mimosa en Instagram"><span class="firma-btn__mark" aria-hidden="true"></span><span class="firma-btn__label">Ver en Instagram</span><span class="firma-btn__arrow" aria-hidden="true">→</span></a></p>
   </div>
 </section>
 
 <section class="mantel mantel--marca visita" aria-label="Visítanos">
   <div class="wrap visita__grid">
     <div class="card visita__contacto" data-reveal>
-      <p class="label">Dónde estamos</p>
       <address class="visita__dir">C. de las Ahulagas, 2 · Plaza de los Cocoteros<br>35100 San Agustín, Maspalomas · Gran Canaria</address>
       <div class="visita__mapa"><iframe title="Mapa: Mimosa en la Plaza de los Cocoteros, San Agustín" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=27.7679395,-15.5447249&amp;z=17&amp;output=embed"></iframe></div>
       <div class="contact-list">
@@ -247,7 +269,7 @@
         <a href="#" data-wa="Hola Mimosa, tengo una pregunta."><span>Escríbenos un mensaje</span><span>↗</span></a>
         <a href="https://www.instagram.com/mimosarusticbakery/" target="_blank" rel="noopener"><span>@mimosarusticbakery</span><span>↗</span></a>
       </div>
-      <p class="visita__resena"><a class="btn-resena" href="https://search.google.com/local/writereview?placeid=ChIJ3a3_-jFjPwwRS2mLYBhLaqs" target="_blank" rel="noopener"><span class="btn-resena__estrellas" aria-hidden="true">★★★★★</span><span>Déjanos tu reseña en Google</span></a></p>
+      <p class="visita__resena"><a class="firma-btn firma-btn--crema" href="https://search.google.com/local/writereview?placeid=ChIJ3a3_-jFjPwwRS2mLYBhLaqs" target="_blank" rel="noopener"><span class="firma-btn__mark" aria-hidden="true"></span><span class="firma-btn__label">Dejar una reseña</span><span class="firma-btn__arrow" aria-hidden="true">→</span></a></p>
     </div>
     <div class="card visit-card visita__horario" data-reveal style="--d:.12s">
       <h2 class="h2 visita__tit">Horario</h2>
@@ -260,13 +282,13 @@
         <li><span>Sábado</span><span>09:00 – 17:00</span></li>
         <li><span>Domingo</span><span>09:00 – 17:00</span></li>
       </ul>
-      <p class="visita__boton"><a class="ilu-btn" href="https://maps.google.com/?cid=12351767496088054091" data-mapa target="_blank" rel="noopener"><img src="img/botones/como-llegar.webp?v=20261115134144" data-anim="img/botones/como-llegar-anim.webp?v=20261115134144" alt="Cómo llegar" width="480" height="320" loading="lazy"></a></p>
+      <p class="visita__boton"><a class="firma-btn firma-btn--crema" href="https://maps.google.com/?cid=12351767496088054091" data-mapa="" target="_blank" rel="noopener" aria-label="Cómo llegar"><span class="firma-btn__mark" aria-hidden="true"></span><span class="firma-btn__label">Cómo llegar</span><span class="firma-btn__arrow" aria-hidden="true">→</span></a></p>
     </div>
   </div>
 </section>
 </main>
 
-<a class="wa-float" href="carta.html#encargos" data-wa="Hola Mimosa, me gustaría encargar una tarta." aria-label="Encargar una tarta por WhatsApp"><svg class="wa-tarta" viewBox="0 0 24 24" aria-hidden="true"><path class="llama" d="M12 1.8c1.7 1.9 1.7 3.6 0 4.5-1.7-.9-1.7-2.6 0-4.5z" fill="#DDC47C"/><rect x="11.2" y="6.6" width="1.6" height="5" rx=".6" fill="#8FABBA"/><rect x="4" y="11.6" width="16" height="8.6" rx="2.2" fill="#BE7B65"/><path d="M4.2 14.6c1.9 1.6 3.9 1.6 5.8 0s3.9-1.6 5.8 0 3 1.1 4 .2" fill="none" stroke="#F3EEE4" stroke-width="1.4" stroke-linecap="round"/></svg>Encargar una tarta</a>
+<a class="wa-float firma-btn firma-btn--burdeos" href="carta.html#encargos" data-wa="Hola Mimosa, me gustaría encargar una tarta." aria-label="Encargar una tarta por WhatsApp"><span class="firma-btn__mark" aria-hidden="true"></span><span class="firma-btn__label">Encargar una tarta</span></a>
 <footer class="footer">
   <div class="footer__pattern" aria-hidden="true"></div>
   <div class="wrap">
@@ -300,6 +322,7 @@
           <li><a href="carta.html">La carta</a></li>
           <li><a href="nosotros.html">Nosotros</a></li>
           <li><a href="eventos.html">Eventos y talleres</a></li>
+          <li><a href="galeria.html">Galería</a></li>
           <li><a href="https://www.instagram.com/mimosarusticbakery/" target="_blank" rel="noopener">Instagram ↗</a></li>
         </ul>
       </div>
@@ -308,10 +331,14 @@
     <div class="footer__bottom">
       <span>© <span data-year>2026</span> Mimosa Rustic Bakehouse</span>
       <span>Tradición que florece</span>
+      <span class="fondo-sel" role="group" aria-label="Color de fondo">Fondo
+        <button type="button" data-fondo="actual" aria-pressed="true">Crema</button>
+        <button type="button" data-fondo="blanco" aria-pressed="false">Blanco</button>
+      </span>
     </div>
   </div>
 </footer>
 
-<script src="js/site.js?v=20261115134144" defer></script>
+<script src="js/site.js?v=20261122135153" defer></script>
 </body>
 </html>

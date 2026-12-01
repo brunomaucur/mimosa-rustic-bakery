@@ -128,10 +128,10 @@ p { color: inherit; }
   background: var(--almond) center / cover no-repeat;
   color: var(--bordeaux);
 }
-.chapter--oro { background-image: url("../img/marca/fondo-vichy-oro.webp"); }
-.chapter--azul { background-image: url("../img/marca/fondo-vichy-azul.webp"); }
-.chapter--melocoton { background-image: url("../img/marca/fondo-vichy-melocoton.webp"); }
-.chapter--burdeos { background-image: url("../img/marca/fondo-vichy-burdeos.webp"); color: var(--almond); }
+.chapter--oro { background-image: url("../img/marca/fondo-vichy-oro.jpg"); }
+.chapter--azul { background-image: url("../img/marca/fondo-vichy-azul.jpg"); }
+.chapter--melocoton { background-image: url("../img/marca/fondo-vichy-melocoton.jpg"); }
+.chapter--burdeos { background-image: url("../img/marca/fondo-vichy-burdeos.jpg"); color: var(--almond); }
 .chapter__in { position: relative; z-index: 1; }
 .chapter .crumbs { display: inline-block; margin-bottom: 26px; padding: 4px 14px; border-radius: 999px; background: rgba(233, 226, 212, .85); color: var(--bordeaux); font-size: 12.5px; }
 .chapter--burdeos .crumbs { background: rgba(87, 35, 38, .7); color: var(--almond); }
@@ -202,7 +202,7 @@ p { color: inherit; }
 .framed .ph { border-radius: 0; }
 
 /* Visítanos en portada: mantel dibujado de la marca */
-.mantel--marca { background: url("../img/marca/fondo-vichy-oro.webp") center / cover; }
+.mantel--marca { background: url("../img/marca/fondo-vichy-oro.jpg") center / cover; }
 .mantel--marca::before { display: none; }
 .card { background: var(--almond-3); border-radius: 0; box-shadow: 10px 10px 0 var(--bordeaux); }
 
@@ -457,7 +457,7 @@ body { font-family: var(--type); font-style: italic; font-weight: 400; font-size
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .hero--marca {
   height: 100svh; min-height: 600px;
-  background: var(--almond) url("../img/marca/fondo-vichy-oro.webp") center / cover;
+  background: var(--almond) url("../img/marca/fondo-vichy-oro.jpg") center / cover;
   color: var(--bordeaux);
   display: grid; place-items: center; text-align: center;
 }
@@ -774,7 +774,7 @@ html:not(.js) .portada-cafe .vierte__gota { opacity: .85; }
 
 
 /* ===== La mesa vista desde arriba: sigue el mantel de la portada y van llegando las cosas ===== */
-.mesa { position: relative; overflow: hidden; background: url("../img/marca/fondo-vichy-oro.webp") center / cover; color: var(--bordeaux); }
+.mesa { position: relative; overflow: hidden; background: url("../img/marca/fondo-vichy-oro.jpg") center / cover; color: var(--bordeaux); }
 .mesa::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(233, 226, 212, .28), rgba(233, 226, 212, .1)); pointer-events: none; }
 .mesa__in { position: relative; max-width: 1240px; margin: 0 auto; height: clamp(660px, 100vh, 900px); }
 .mesa__hola { position: absolute; z-index: 4; left: 0; right: 0; top: 6%; margin: 0; text-align: center; font-family: var(--hand), cursive; font-size: clamp(2.4rem, 4vw, 3.8rem); line-height: 1; color: var(--bordeaux); }
@@ -900,13 +900,13 @@ html:not(.js) .portada-cafe .vierte__gota { opacity: .85; }
 }
 
 /* Manteles de distintos colores: oro en la portada, melocotón en la mesa y azul al final */
-.mesa { background-image: url("../img/marca/fondo-vichy-melocoton.webp"); }
+.mesa { background-image: url("../img/marca/fondo-vichy-melocoton.jpg"); }
 .mesa::before { background: linear-gradient(rgba(233, 226, 212, .36), rgba(233, 226, 212, .22)); }
 .mesa__servilleta {
   background: repeating-linear-gradient(0deg, transparent 0 14px, rgba(143, 171, 186, .7) 14px 17px), repeating-linear-gradient(90deg, #f6f1e7 0 14px, #eef0ec 14px 17px);
 }
 .mesa__miga { background: #8a5a3c; }
-.mantel--marca { background-image: url("../img/marca/fondo-vichy-azul.webp"); }
+.mantel--marca { background-image: url("../img/marca/fondo-vichy-azul.jpg"); }
 
 /* ===== Página de preguntas frecuentes ===== */
 .faq__grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: clamp(30px, 6vw, 90px); align-items: start; }
@@ -1133,16 +1133,16 @@ body.menu-open .header .brand__logo { color: var(--almond) !important; }
 @media (min-width: 1021px) {
   .header.is-solid .nav { gap: 8px; }
   .header.is-solid .nav a {
-    --vichy: url("../img/marca/fondo-vichy-oro.webp");
+    --vichy: url("../img/marca/fondo-vichy-oro.jpg");
     background: linear-gradient(rgba(243, 238, 228, .5), rgba(243, 238, 228, .5)), var(--vichy) center / 240px auto;
     box-shadow: inset 0 0 0 1px rgba(87, 35, 38, .16);
     transition: transform .3s cubic-bezier(.2, 1.4, .4, 1), box-shadow .25s;
   }
-  .header.is-solid .nav a:nth-child(2) { --vichy: url("../img/marca/fondo-vichy-melocoton.webp"); }
-  .header.is-solid .nav a:nth-child(3) { --vichy: url("../img/marca/fondo-vichy-azul.webp"); }
-  .header.is-solid .nav a:nth-child(4) { --vichy: url("../img/marca/fondo-vichy-oro.webp"); }
-  .header.is-solid .nav a:nth-child(5) { --vichy: url("../img/marca/fondo-vichy-melocoton.webp"); }
-  .header.is-solid .nav a:nth-child(6) { --vichy: url("../img/marca/fondo-vichy-azul.webp"); }
+  .header.is-solid .nav a:nth-child(2) { --vichy: url("../img/marca/fondo-vichy-melocoton.jpg"); }
+  .header.is-solid .nav a:nth-child(3) { --vichy: url("../img/marca/fondo-vichy-azul.jpg"); }
+  .header.is-solid .nav a:nth-child(4) { --vichy: url("../img/marca/fondo-vichy-oro.jpg"); }
+  .header.is-solid .nav a:nth-child(5) { --vichy: url("../img/marca/fondo-vichy-melocoton.jpg"); }
+  .header.is-solid .nav a:nth-child(6) { --vichy: url("../img/marca/fondo-vichy-azul.jpg"); }
   .header.is-solid .nav a:hover { background: linear-gradient(rgba(243, 238, 228, .3), rgba(243, 238, 228, .3)), var(--vichy) center / 240px auto; transform: translateY(-2px) rotate(-1.5deg); }
   .header.is-solid .nav a[aria-current="page"] {
     background: linear-gradient(rgba(243, 238, 228, .25), rgba(243, 238, 228, .25)), var(--vichy) center / 240px auto;
@@ -1274,7 +1274,7 @@ body.menu-open .header .brand__logo { color: var(--almond) !important; }
 /* Nosotros · «Pasa, siéntate y quédate un rato»: mantel de vichy azul con una tarjeta, en vez de la foto */
 [data-page="nosotros"] .band {
   min-height: 0; display: grid; place-items: center; padding: clamp(70px, 10vw, 130px) var(--pad);
-  background: url("../img/marca/fondo-vichy-azul.webp") center / cover; color: var(--bordeaux);
+  background: url("../img/marca/fondo-vichy-azul.jpg") center / cover; color: var(--bordeaux);
 }
 [data-page="nosotros"] .band__img, [data-page="nosotros"] .band::after { display: none; }
 [data-page="nosotros"] .band__content {
@@ -1286,7 +1286,7 @@ body.menu-open .header .brand__logo { color: var(--almond) !important; }
 [data-page="nosotros"] .band__content .h2 { color: var(--bordeaux); max-width: 16ch; margin: 0 auto 22px; }
 
 /* Visítanos · Encargos: mantel de vichy melocotón (distinto del burdeos de la cabecera y del azul de inicio) */
-[data-page="visitanos"] .mantel { background: url("../img/marca/fondo-vichy-melocoton.webp") center / cover; }
+[data-page="visitanos"] .mantel { background: url("../img/marca/fondo-vichy-melocoton.jpg") center / cover; }
 [data-page="visitanos"] .mantel::before { display: none; }
 @media (max-width: 700px) { [data-page="visitanos"] .mantel { padding-top: clamp(80px, 12vw, 150px); } }
 

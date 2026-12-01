@@ -2050,3 +2050,57 @@ html, body { background: #fff; }
   }
   .chapter--burdeos { background: url("../img/marca/pattern-vichy-burdeos.svg") center / cover no-repeat, var(--bordeaux); }
 }
+
+/* ===== Títulos de una sola letra y un solo color en toda la web (sin cambio en la última palabra) ===== */
+:is(h1, h2, h3, .display, .chapter__title, .que-es .big, .manifiesto__quote) :is(em, .firma) {
+  font-family: inherit !important; font-style: inherit !important; font-weight: inherit !important;
+  font-size: inherit !important; line-height: inherit !important; color: inherit !important;
+  -webkit-text-stroke: inherit !important; text-transform: inherit !important; letter-spacing: inherit !important;
+}
+
+/* ===== Selector de idioma: al lado de «Menú», con desplegable como el calendario de encargos ===== */
+.idioma { position: relative; flex: 0 0 auto; margin-left: auto; z-index: 75; }
+.idioma + .menu-btn { margin-left: 4px !important; }
+@media (min-width: 1200px) { .header.is-solid .idioma { margin-left: 6px; } }
+.idioma__btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 6px;
+  background: none; border: 0; cursor: pointer; color: inherit;
+  font: italic 400 16px/1 var(--type), serif; letter-spacing: .06em;
+}
+.idioma__btn i { width: 8px; height: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .25s var(--ease); }
+.idioma.is-abierto .idioma__btn i { transform: translateY(2px) rotate(-135deg); }
+.idioma__btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 6px; }
+.header.is-solid .idioma__btn { color: var(--almond); }
+@media (min-width: 1021px) { .header.is-solid .idioma__btn { color: var(--almond); } }
+.idioma__panel {
+  position: absolute; top: calc(100% + 10px); right: 0; width: 214px; padding: 16px 10px 10px;
+  background: #f7f2e8; border-radius: 18px; color: var(--bordeaux);
+  box-shadow: 0 1px 0 rgba(87, 35, 38, .06), 0 24px 44px -18px rgba(87, 35, 38, .5);
+  opacity: 0; transform: translateY(-6px) scale(.98); transform-origin: top right; pointer-events: none; visibility: hidden;
+  transition: opacity .2s ease, transform .25s var(--ease), visibility 0s .25s;
+}
+.idioma.is-abierto .idioma__panel { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition: opacity .2s ease, transform .25s var(--ease); }
+.idioma__tit { margin: 0 10px 10px; font-family: var(--script), cursive; font-size: 1.6rem; line-height: 1; -webkit-text-stroke: .4px currentColor; text-transform: lowercase; }
+.idioma__panel a {
+  display: flex; align-items: center; gap: 12px; padding: 6px 12px 6px 6px; border-radius: 999px;
+  color: var(--bordeaux); text-decoration: none; font: 400 15px/1.2 var(--type), serif; transition: background .15s, color .15s;
+}
+.idioma__panel a b { display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 auto; border-radius: 50%; background: rgba(221, 196, 124, .3); font: italic 600 12px/1 var(--type), serif; letter-spacing: .04em; }
+.idioma__panel a:hover { background: rgba(221, 196, 124, .35); }
+.idioma__panel a:focus-visible { outline: 2px solid var(--bordeaux); outline-offset: 1px; }
+.idioma__panel a[aria-current] { background: var(--bordeaux); color: var(--almond); }
+.idioma__panel a[aria-current] b { background: rgba(233, 226, 212, .16); }
+
+/* ===== Fotos grandes con las esquinas un poco redondeadas, como el resto de la web ===== */
+.ph, .framed .ph, .product .ph { border-radius: 14px; }
+.framed::before { border-radius: 18px; }
+
+/* ===== Cabeceras de mantel: más sombra en las letras para que se lean mejor sobre los cuadros ===== */
+/* letras claras sobre el mantel burdeos: sombra oscura */
+.chapter--burdeos :is(.chapter__kicker, .chapter__title, .crumbs) {
+  text-shadow: 0 2px 4px rgba(35, 8, 10, .65), 0 4px 18px rgba(35, 8, 10, .6), 0 0 30px rgba(35, 8, 10, .35) !important;
+}
+/* letras burdeos sobre los manteles claros: halo crema que las despega de los cuadros */
+.chapter:not(.chapter--burdeos) :is(.chapter__kicker, .chapter__title) {
+  text-shadow: 0 1px 2px rgba(247, 242, 232, .95), 0 0 12px rgba(247, 242, 232, .9), 0 0 26px rgba(247, 242, 232, .7) !important;
+}

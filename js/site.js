@@ -1,4 +1,34 @@
 /* MIMOSA · Rustic Bakery — comportamiento común a todas las páginas */
+/* Idiomas: los textos que escribe el código salen en el idioma de la página (<html lang="…">) */
+const MIMOSA_LANG = ((document.documentElement.lang || 'es').slice(0, 2).toLowerCase());
+const I18N = {
+  es: { loc: 'es-ES', nombre: 'español', menu: 'Menú', cerrar: 'Cerrar', dias: ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'],
+        abiertoAhora: 'Abierto ahora · hasta las 17:00', abrimosHoy: 'Abrimos hoy a las 9:00', abrimosManana: 'Abrimos mañana a las 9:00', abrimosDia: d => `Abrimos el ${d} a las 9:00`,
+        waTarta: 'Hola Mimosa, me gustaría encargar una tarta.', encargoHola: 'Hola Mimosa, me gustaría hacer un encargo:', encargo: 'Encargo', tamano: 'Tamaño', fecha: 'Fecha', ocasion: 'Ocasión', detalles: 'Detalles', soy: n => `Soy ${n}.`, porConcretar: 'por concretar',
+        lbCerrar: 'Cerrar', lbAnterior: 'Anterior', lbSiguiente: 'Siguiente', llamar: 'Llamar', verCarta: 'Ver la carta', pequena: 'Pequeña', normal: 'Normal',
+        calElige: 'Elige un día', calElegir: 'Elegir fecha', calAnt: 'Mes anterior', calSig: 'Mes siguiente', calSemana: ['L', 'M', 'X', 'J', 'V', 'S', 'D'], calNota: 'Abrimos de miércoles a domingo. Encargos con 3 días de antelación.', idioma: 'Idioma' },
+  en: { loc: 'en-GB', nombre: 'inglés', menu: 'Menu', cerrar: 'Close', dias: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        abiertoAhora: 'Open now · until 5 pm', abrimosHoy: 'Opening today at 9 am', abrimosManana: 'Opening tomorrow at 9 am', abrimosDia: d => `Opening on ${d} at 9 am`,
+        waTarta: 'Hi Mimosa, I would like to order a cake.', encargoHola: 'Hi Mimosa, I would like to place an order:', encargo: 'Order', tamano: 'Size', fecha: 'Date', ocasion: 'Occasion', detalles: 'Details', soy: n => `My name is ${n}.`, porConcretar: 'to be confirmed',
+        lbCerrar: 'Close', lbAnterior: 'Previous', lbSiguiente: 'Next', llamar: 'Call', verCarta: 'See the menu', pequena: 'Small', normal: 'Regular',
+        calElige: 'Pick a day', calElegir: 'Choose a date', calAnt: 'Previous month', calSig: 'Next month', calSemana: ['M', 'T', 'W', 'T', 'F', 'S', 'S'], calNota: 'We open Wednesday to Sunday. Orders need 3 days’ notice.', idioma: 'Language' },
+  de: { loc: 'de-DE', nombre: 'alemán', menu: 'Menü', cerrar: 'Schließen', dias: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'],
+        abiertoAhora: 'Jetzt geöffnet · bis 17 Uhr', abrimosHoy: 'Heute ab 9 Uhr geöffnet', abrimosManana: 'Morgen ab 9 Uhr geöffnet', abrimosDia: d => `Geöffnet ab ${d}, 9 Uhr`,
+        waTarta: 'Hallo Mimosa, ich möchte gern eine Torte bestellen.', encargoHola: 'Hallo Mimosa, ich möchte gern etwas bestellen:', encargo: 'Bestellung', tamano: 'Größe', fecha: 'Datum', ocasion: 'Anlass', detalles: 'Details', soy: n => `Ich heiße ${n}.`, porConcretar: 'noch offen',
+        lbCerrar: 'Schließen', lbAnterior: 'Zurück', lbSiguiente: 'Weiter', llamar: 'Anrufen', verCarta: 'Zur Karte', pequena: 'Klein', normal: 'Normal',
+        calElige: 'Tag wählen', calElegir: 'Datum wählen', calAnt: 'Vorheriger Monat', calSig: 'Nächster Monat', calSemana: ['M', 'D', 'M', 'D', 'F', 'S', 'S'], calNota: 'Geöffnet von Mittwoch bis Sonntag. Bestellungen bitte 3 Tage im Voraus.', idioma: 'Sprache' },
+  fr: { loc: 'fr-FR', nombre: 'francés', menu: 'Menu', cerrar: 'Fermer', dias: ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'],
+        abiertoAhora: 'Ouvert · jusqu’à 17 h', abrimosHoy: 'Ouverture aujourd’hui à 9 h', abrimosManana: 'Ouverture demain à 9 h', abrimosDia: d => `Ouverture ${d} à 9 h`,
+        waTarta: 'Bonjour Mimosa, je voudrais commander un gâteau.', encargoHola: 'Bonjour Mimosa, je voudrais passer une commande :', encargo: 'Commande', tamano: 'Taille', fecha: 'Date', ocasion: 'Occasion', detalles: 'Détails', soy: n => `Je m’appelle ${n}.`, porConcretar: 'à préciser',
+        lbCerrar: 'Fermer', lbAnterior: 'Précédente', lbSiguiente: 'Suivante', llamar: 'Appeler', verCarta: 'Voir la carte', pequena: 'Petite', normal: 'Normale',
+        calElige: 'Choisissez un jour', calElegir: 'Choisir une date', calAnt: 'Mois précédent', calSig: 'Mois suivant', calSemana: ['L', 'M', 'M', 'J', 'V', 'S', 'D'], calNota: 'Ouvert du mercredi au dimanche. Commandes 3 jours à l’avance.', idioma: 'Langue' },
+  it: { loc: 'it-IT', nombre: 'italiano', menu: 'Menu', cerrar: 'Chiudi', dias: ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'],
+        abiertoAhora: 'Aperto ora · fino alle 17', abrimosHoy: 'Apriamo oggi alle 9', abrimosManana: 'Apriamo domani alle 9', abrimosDia: d => `Apriamo ${d} alle 9`,
+        waTarta: 'Ciao Mimosa, vorrei ordinare una torta.', encargoHola: 'Ciao Mimosa, vorrei fare un ordine:', encargo: 'Ordine', tamano: 'Dimensione', fecha: 'Data', ocasion: 'Occasione', detalles: 'Dettagli', soy: n => `Mi chiamo ${n}.`, porConcretar: 'da definire',
+        lbCerrar: 'Chiudi', lbAnterior: 'Precedente', lbSiguiente: 'Successiva', llamar: 'Chiama', verCarta: 'Vedi il menù', pequena: 'Piccola', normal: 'Normale',
+        calElige: 'Scegli un giorno', calElegir: 'Scegli una data', calAnt: 'Mese precedente', calSig: 'Mese successivo', calSemana: ['L', 'M', 'M', 'G', 'V', 'S', 'D'], calNota: 'Siamo aperti dal mercoledì alla domenica. Ordini con 3 giorni di anticipo.', idioma: 'Lingua' }
+};
+const T = k => { const d = I18N[MIMOSA_LANG] || I18N.es; return k in d ? d[k] : I18N.es[k]; };
 (() => {
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
@@ -22,7 +52,7 @@
     document.body.classList.toggle('menu-open', open);
     menu.classList.toggle('is-open', open);
     menuBtn.setAttribute('aria-expanded', open);
-    menuBtn.querySelector('span').textContent = open ? 'Cerrar' : 'Menú';
+    menuBtn.querySelector('span').textContent = open ? T('cerrar') : T('menu');
     document.documentElement.style.overflow = open ? 'hidden' : '';
   };
   menuBtn?.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
@@ -30,18 +60,18 @@
 
   /* ---------- ¿Abierto ahora? (hora de Canarias) ---------- */
   const OPEN_DAYS = [0, 3, 4, 5, 6], OPEN_H = 9, CLOSE_H = 17;
-  const DAY = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  const DAY = T('dias');
   const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Atlantic/Canary', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
   const get = t => parts.find(p => p.type === t).value;
   const today = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
   const hour = +get('hour') + +get('minute') / 60;
   const isOpen = OPEN_DAYS.includes(today) && hour >= OPEN_H && hour < CLOSE_H;
-  let statusText = 'Abierto ahora · hasta las 17:00';
+  let statusText = T('abiertoAhora');
   if (!isOpen) {
-    if (OPEN_DAYS.includes(today) && hour < OPEN_H) statusText = 'Abrimos hoy a las 9:00';
+    if (OPEN_DAYS.includes(today) && hour < OPEN_H) statusText = T('abrimosHoy');
     else {
       let d = 1; while (!OPEN_DAYS.includes((today + d) % 7)) d++;
-      statusText = `Abrimos ${d === 1 ? 'mañana' : 'el ' + DAY[(today + d) % 7]} a las 9:00`;
+      statusText = d === 1 ? T('abrimosManana') : T('abrimosDia')(DAY[(today + d) % 7]);
     }
   }
   $$('[data-status]').forEach(el => {
@@ -228,7 +258,7 @@ const MIMOSA_TELEFONO = '+34 686 80 82 20'; // p. ej. '+34 600 000 000'; mientra
 
   // Todos los enlaces con data-wa abren WhatsApp con un mensaje ya escrito
   $$('[data-wa]').forEach(a => {
-    a.href = waLink(a.dataset.wa || 'Hola Mimosa, me gustaría encargar una tarta.');
+    a.href = waLink(a.dataset.wa || T('waTarta'));
     a.target = '_blank'; a.rel = 'noopener';
   });
 
@@ -255,16 +285,17 @@ const MIMOSA_TELEFONO = '+34 686 80 82 20'; // p. ej. '+34 600 000 000'; mientra
       e.preventDefault();
       const f = Object.fromEntries(new FormData(form));
       const fecha = f.fecha
-        ? new Date(f.fecha + 'T12:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' })
-        : 'por concretar';
+        ? new Date(f.fecha + 'T12:00').toLocaleDateString(T('loc'), { weekday: 'long', day: 'numeric', month: 'long' })
+        : T('porConcretar');
       const msg = [
-        'Hola Mimosa, me gustaría hacer un encargo:',
-        `- Encargo: ${f.tarta}`,
-        f.tamano ? `- Tamaño: ${f.tamano}` : '',
-        `- Fecha: ${fecha}`,
-        (f.ocasion === 'otra' ? f.ocasion_otra : f.ocasion) ? `- Ocasión: ${f.ocasion === 'otra' ? f.ocasion_otra : f.ocasion}` : '',
-        f.notas ? `- Detalles: ${f.notas}` : '',
-        f.nombre ? `Soy ${f.nombre}.` : ''
+        MIMOSA_LANG !== 'es' ? `(Mensaje desde la web en ${T('nombre')})` : '',
+        T('encargoHola'),
+        `- ${T('encargo')}: ${f.tarta}`,
+        f.tamano ? `- ${T('tamano')}: ${f.tamano}` : '',
+        `- ${T('fecha')}: ${fecha}`,
+        (f.ocasion === 'otra' ? f.ocasion_otra : f.ocasion) ? `- ${T('ocasion')}: ${f.ocasion === 'otra' ? f.ocasion_otra : f.ocasion}` : '',
+        f.notas ? `- ${T('detalles')}: ${f.notas}` : '',
+        f.nombre ? T('soy')(f.nombre) : ''
       ].filter(Boolean).join('\n');
       window.open(waLink(msg), '_blank', 'noopener');
     });
@@ -278,9 +309,9 @@ const MIMOSA_TELEFONO = '+34 686 80 82 20'; // p. ej. '+34 600 000 000'; mientra
     lb.setAttribute('role', 'dialog');
     lb.setAttribute('aria-modal', 'true');
     lb.innerHTML = '<img alt=""><p></p>'
-      + '<button class="lb-btn lb-close" aria-label="Cerrar">✕</button>'
-      + '<button class="lb-btn lb-prev" aria-label="Anterior">←</button>'
-      + '<button class="lb-btn lb-next" aria-label="Siguiente">→</button>';
+      + '<button class="lb-btn lb-close" aria-label="' + T('lbCerrar') + '">✕</button>'
+      + '<button class="lb-btn lb-prev" aria-label="' + T('lbAnterior') + '">←</button>'
+      + '<button class="lb-btn lb-next" aria-label="' + T('lbSiguiente') + '">→</button>';
     document.body.appendChild(lb);
     const img = $('img', lb), cap = $('p', lb);
     let group = [], i = 0;
@@ -580,7 +611,7 @@ const MIMOSA_TELEFONO = '+34 686 80 82 20'; // p. ej. '+34 600 000 000'; mientra
   function mount(selector = '.hero__ctas > a[href="carta.html"], [data-mimosa-parcel]') {
     document.querySelectorAll(selector).forEach(link => {
       if (link.classList.contains('mimosa-parcel')) return;
-      const label = link.dataset.mimosaLabel || 'Ver la carta';
+      const label = link.dataset.mimosaLabel || T('verCarta');
       const font = getComputedStyle(link).fontFamily;
       link.style.setProperty('--mp-font', font);
       link.classList.add('mimosa-parcel');
@@ -676,7 +707,7 @@ document.querySelectorAll('[data-fotos]').forEach(b => b.addEventListener('click
   if (apple) document.querySelectorAll('[data-mapa]').forEach(a => { a.href = APPLE; });
   if (MIMOSA_TELEFONO) document.querySelectorAll('[data-tel]').forEach(a => {
     a.href = 'tel:' + MIMOSA_TELEFONO.replace(/[^+\d]/g, '');
-    a.querySelector('span').textContent = 'Llamar · ' + MIMOSA_TELEFONO;
+    a.querySelector('span').textContent = T('llamar') + ' · ' + MIMOSA_TELEFONO;
     a.hidden = false;
   });
 })();
@@ -783,7 +814,7 @@ document.querySelectorAll('[data-fotos]').forEach(b => b.addEventListener('click
 /* MIMOSA: el botón flotante cede el espacio al encargo de la página. */
 (() => {
   const floatingButton = document.querySelector('.wa-float');
-  const orderActions = document.querySelectorAll('main .firma-btn[data-wa*="encargar una tarta"], .order__form button');
+  const orderActions = document.querySelectorAll('main .firma-btn[data-encargo], .order__form button');
   if (!floatingButton || !orderActions.length) return;
   const update = () => {
     const visible = [...orderActions].some(action => {
@@ -986,8 +1017,9 @@ document.querySelectorAll('[data-fotos]').forEach(b => b.addEventListener('click
   const campo = tam.closest('.field');
   const primera = tam.options[0];
   const ajustar = () => {
-    const aplica = tipo.value === 'Tartas' || tipo.value === 'Cajas';
-    const txt = tipo.value === 'Cajas' ? 'Pequeña' : 'Normal';
+    const k = tipo.selectedOptions[0] && tipo.selectedOptions[0].dataset.k;   // clave fija, igual en todos los idiomas
+    const aplica = k === 'tartas' || k === 'cajas';
+    const txt = k === 'cajas' ? T('pequena') : T('normal');
     if (primera.value !== txt) {
       const chip = campo.querySelector('.opc__chip[data-v="' + primera.value + '"]');
       primera.value = txt; primera.textContent = txt;
@@ -1007,10 +1039,10 @@ document.querySelectorAll('[data-fotos]').forEach(b => b.addEventListener('click
   input.classList.add('opc__real'); input.tabIndex = -1; input.setAttribute('aria-hidden', 'true');
   const lbl = campo.querySelector('label'); if (lbl) lbl.htmlFor = 'f-fecha-btn';
   const caja = document.createElement('div'); caja.className = 'cal';
-  caja.innerHTML = '<button type="button" class="cal__campo" id="f-fecha-btn" aria-haspopup="dialog" aria-expanded="false"><span class="cal__valor">Elige un día</span><span class="cal__icono" aria-hidden="true"></span></button>'
-    + '<div class="cal__panel" role="dialog" aria-label="Elegir fecha" tabindex="-1"><div class="cal__cab"><button type="button" class="cal__nav" data-d="-1" aria-label="Mes anterior">‹</button><p class="cal__mes" aria-live="polite"></p><button type="button" class="cal__nav" data-d="1" aria-label="Mes siguiente">›</button></div>'
-    + '<div class="cal__semana" aria-hidden="true"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div><div class="cal__dias" role="grid"></div>'
-    + '<p class="cal__nota">Abrimos de miércoles a domingo. Encargos con 3 días de antelación.</p></div>';
+  caja.innerHTML = '<button type="button" class="cal__campo" id="f-fecha-btn" aria-haspopup="dialog" aria-expanded="false"><span class="cal__valor">' + T('calElige') + '</span><span class="cal__icono" aria-hidden="true"></span></button>'
+    + '<div class="cal__panel" role="dialog" aria-label="' + T('calElegir') + '" tabindex="-1"><div class="cal__cab"><button type="button" class="cal__nav" data-d="-1" aria-label="' + T('calAnt') + '">‹</button><p class="cal__mes" aria-live="polite"></p><button type="button" class="cal__nav" data-d="1" aria-label="' + T('calSig') + '">›</button></div>'
+    + '<div class="cal__semana" aria-hidden="true">' + T('calSemana').map(x => '<span>' + x + '</span>').join('') + '</div><div class="cal__dias" role="grid"></div>'
+    + '<p class="cal__nota">' + T('calNota') + '</p></div>';
   input.after(caja);
   const btn = caja.querySelector('.cal__campo'), panel = caja.querySelector('.cal__panel'), dias = caja.querySelector('.cal__dias'), mesTxt = caja.querySelector('.cal__mes');
   const hoy = new Date(); hoy.setHours(12, 0, 0, 0);
@@ -1021,7 +1053,7 @@ document.querySelectorAll('[data-fotos]').forEach(b => b.addEventListener('click
   let vista = new Date(minimo.getFullYear(), minimo.getMonth(), 1, 12);
   let foco = null;
   const pintar = () => {
-    mesTxt.innerHTML = vista.toLocaleDateString('es-ES', { month: 'long' }) + ' <small>' + vista.getFullYear() + '</small>';
+    mesTxt.innerHTML = vista.toLocaleDateString(T('loc'), { month: 'long' }) + ' <small>' + vista.getFullYear() + '</small>';
     caja.querySelector('[data-d="-1"]').disabled = vista <= new Date(minimo.getFullYear(), minimo.getMonth(), 1, 12);
     dias.innerHTML = '';
     const primero = (vista.getDay() + 6) % 7;                       // lunes = 0
@@ -1030,7 +1062,7 @@ document.querySelectorAll('[data-fotos]').forEach(b => b.addEventListener('click
     for (let n = 1; n <= total; n++) {
       const d = new Date(vista.getFullYear(), vista.getMonth(), n, 12);
       const b = document.createElement('button'); b.type = 'button'; b.className = 'cal__dia'; b.textContent = n; b.dataset.v = iso(d);
-      b.setAttribute('aria-label', d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }));
+      b.setAttribute('aria-label', d.toLocaleDateString(T('loc'), { weekday: 'long', day: 'numeric', month: 'long' }));
       if (!valido(d)) { b.disabled = true; if (!abre(d)) b.classList.add('es-cerrado'); }
       if (iso(d) === iso(hoy)) b.classList.add('es-hoy');
       if (input.value === b.dataset.v) b.setAttribute('aria-pressed', 'true');
@@ -1045,7 +1077,7 @@ document.querySelectorAll('[data-fotos]').forEach(b => b.addEventListener('click
   const cerrar = (volver) => { caja.classList.remove('is-abierto'); btn.setAttribute('aria-expanded', 'false'); if (volver) btn.focus(); };
   const elegir = d => {
     input.value = iso(d); input.dispatchEvent(new Event('change', { bubbles: true }));
-    caja.querySelector('.cal__valor').textContent = d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+    caja.querySelector('.cal__valor').textContent = d.toLocaleDateString(T('loc'), { weekday: 'long', day: 'numeric', month: 'long' });
     btn.classList.add('tiene-valor'); cerrar(true);
   };
   btn.addEventListener('click', () => caja.classList.contains('is-abierto') ? cerrar(true) : abrir());
@@ -1097,4 +1129,15 @@ document.querySelectorAll('[data-fotos]').forEach(b => b.addEventListener('click
   if (!cintas.length || !('IntersectionObserver' in window)) return;
   const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('fuera', !e.isIntersecting)), { rootMargin: '100px 0px' });
   cintas.forEach(c => { c.classList.add('fuera'); io.observe(c); });
+})();
+
+/* Selector de idioma: se abre al tocar, se cierra al tocar fuera o con Escape */
+(() => {
+  const caja = document.querySelector('.idioma');
+  if (!caja) return;
+  const btn = caja.querySelector('.idioma__btn');
+  const abrir = si => { caja.classList.toggle('is-abierto', si); btn.setAttribute('aria-expanded', String(si)); };
+  btn.addEventListener('click', e => { e.stopPropagation(); abrir(!caja.classList.contains('is-abierto')); });
+  document.addEventListener('click', e => { if (!caja.contains(e.target)) abrir(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && caja.classList.contains('is-abierto')) { abrir(false); btn.focus(); } });
 })();

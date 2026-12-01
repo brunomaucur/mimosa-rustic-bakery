@@ -9,6 +9,14 @@
 <meta property="og:title" content="Visítanos · Mimosa Rustic Bakehouse">
 <meta property="og:description" content="Horario, dirección y contacto de Mimosa Rustic Bakehouse en la Plaza de los Cocoteros, San Agustín, Gran Canaria.">
 <link rel="canonical" href="https://mimosarusticbakery.com/visitanos">
+<!--hreflang-->
+<link rel="alternate" hreflang="es" href="https://mimosarusticbakery.com/visitanos">
+<link rel="alternate" hreflang="en" href="https://mimosarusticbakery.com/en/visitanos">
+<link rel="alternate" hreflang="de" href="https://mimosarusticbakery.com/de/visitanos">
+<link rel="alternate" hreflang="fr" href="https://mimosarusticbakery.com/fr/visitanos">
+<link rel="alternate" hreflang="it" href="https://mimosarusticbakery.com/it/visitanos">
+<link rel="alternate" hreflang="x-default" href="https://mimosarusticbakery.com/visitanos">
+<!--/hreflang-->
 <meta property="og:url" content="https://mimosarusticbakery.com/visitanos">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mimosa">
@@ -26,10 +34,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cutive&family=Mr+De+Haviland&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Cutive&family=Mr+De+Haviland&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="css/site.css?v=20261201112932">
-<link rel="stylesheet" href="css/marca.css?v=20261201112932">
+<link rel="stylesheet" href="css/site.css?v=20261201115948">
+<link rel="stylesheet" href="css/marca.css?v=20261201115948">
 
-<link rel="stylesheet" href="css/firma-buttons.css?v=20261201112932">
+<link rel="stylesheet" href="css/firma-buttons.css?v=20261201115948">
 </head>
 <body data-page="visitanos">
 
@@ -44,7 +52,18 @@
       <a href="visitanos.html" aria-current="page"><span>Visítanos</span></a>
       <a href="preguntas.html"><span>Preguntas</span></a>
     </nav>
-    <a class="firma-btn firma-btn--burdeos" href="carta.html#encargos" data-wa="Hola Mimosa, me gustaría encargar una tarta."><span class="firma-btn__mark" aria-hidden="true"></span><span class="firma-btn__label">Encargar una tarta</span><span class="firma-btn__arrow" aria-hidden="true">→</span></a>
+    <a class="firma-btn firma-btn--burdeos" href="carta.html#encargos" data-wa="Hola Mimosa, me gustaría encargar una tarta." data-encargo><span class="firma-btn__mark" aria-hidden="true"></span><span class="firma-btn__label">Encargar una tarta</span><span class="firma-btn__arrow" aria-hidden="true">→</span></a>
+    <!--idioma--><div class="idioma">
+      <button class="idioma__btn" type="button" aria-expanded="false" aria-controls="idiomaPanel" aria-label="Idioma: Español"><span>ES</span><i aria-hidden="true"></i></button>
+      <div class="idioma__panel" id="idiomaPanel">
+        <p class="idioma__tit" aria-hidden="true">idioma</p>
+        <a href="visitanos.html" hreflang="es" lang="es" aria-current="true"><b>ES</b>Español</a>
+        <a href="en/visitanos.html" hreflang="en" lang="en"><b>EN</b>English</a>
+        <a href="de/visitanos.html" hreflang="de" lang="de"><b>DE</b>Deutsch</a>
+        <a href="fr/visitanos.html" hreflang="fr" lang="fr"><b>FR</b>Français</a>
+        <a href="it/visitanos.html" hreflang="it" lang="it"><b>IT</b>Italiano</a>
+      </div>
+    </div><!--/idioma-->
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobileMenu"><span>Menú</span><i></i></button>
   </div>
 </header>
@@ -65,7 +84,7 @@
 <section class="chapter chapter--burdeos">
   <div class="wrap chapter__in">
     <p class="chapter__kicker" data-reveal>Visítanos</p>
-    <h1 class="chapter__title" data-reveal>te esperamos en la <em>plaza</em></h1>
+    <h1 class="chapter__title" data-reveal>te esperamos en la plaza</h1>
   </div>
 </section>
 
@@ -111,13 +130,13 @@
     <div class="card visit-card" data-reveal>
       <h2 class="h2">¿Una tarta para un día especial?</h2>
       <p class="muted">Escríbenos con unos días de antelación y la preparamos contigo.</p>
-      <p style="margin-top:26px"><a class="firma-btn firma-btn--crema" href="carta.html#encargos" data-wa="Hola Mimosa, me gustaría encargar una tarta." aria-label="Encargar una tarta por WhatsApp"><span class="firma-btn__mark" aria-hidden="true"></span><span class="firma-btn__label">Encargar una tarta</span><span class="firma-btn__arrow" aria-hidden="true">→</span></a></p>
+      <p style="margin-top:26px"><a class="firma-btn firma-btn--crema" href="carta.html#encargos" data-wa="Hola Mimosa, me gustaría encargar una tarta." data-encargo aria-label="Encargar una tarta por WhatsApp"><span class="firma-btn__mark" aria-hidden="true"></span><span class="firma-btn__label">Encargar una tarta</span><span class="firma-btn__arrow" aria-hidden="true">→</span></a></p>
     </div>
   </div>
 </section>
 </main>
 
-<a class="wa-float firma-btn firma-btn--burdeos" href="carta.html#encargos" data-wa="Hola Mimosa, me gustaría encargar una tarta." aria-label="Encargar una tarta por WhatsApp"><span class="firma-btn__mark" aria-hidden="true"></span><span class="firma-btn__label">Encargar una tarta</span></a>
+<a class="wa-float firma-btn firma-btn--burdeos" href="carta.html#encargos" data-wa="Hola Mimosa, me gustaría encargar una tarta." data-encargo aria-label="Encargar una tarta por WhatsApp"><span class="firma-btn__mark" aria-hidden="true"></span><span class="firma-btn__label">Encargar una tarta</span></a>
 <footer class="footer">
   <div class="footer__pattern" aria-hidden="true"></div>
   <div class="wrap">
@@ -162,6 +181,6 @@
   </div>
 </footer>
 
-<script src="js/site.js?v=20261201112932" defer></script>
+<script src="js/site.js?v=20261201115948" defer></script>
 </body>
 </html>

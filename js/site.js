@@ -100,15 +100,19 @@
   /* ---------- Parallax suave en bandas de imagen ---------- */
   const bands = $$('.band__img');
   if (bands.length && !reduce) {
+    // solo al hacer scroll, y primero se leen todas las medidas y después se escribe (sin recalcular a cada paso)
+    let pendiente = false;
     const tick = () => {
-      bands.forEach(b => {
-        const r = b.parentElement.getBoundingClientRect();
+      pendiente = false;
+      const rects = bands.map(b => b.parentElement.getBoundingClientRect());
+      bands.forEach((b, i) => {
+        const r = rects[i];
         if (r.bottom < 0 || r.top > innerHeight) return;
         const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
         b.style.transform = `translate3d(0, ${(-p * 8).toFixed(2)}%, 0)`;
       });
-      requestAnimationFrame(tick);
     };
+    addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(tick); } }, { passive: true });
     requestAnimationFrame(tick);
   }
 
@@ -477,8 +481,22 @@ const MIMOSA_TELEFONO = '+34 686 80 82 20'; // p. ej. '+34 600 000 000'; mientra
   }
 
   if (reduce || !taza.getAnimations().length) {
+    hero.classList.add('va');
     requestAnimationFrame(finalEstatico);
   } else {
+    // La portada espera a que la página se vea de verdad: en el móvil, con poca cobertura, la taza caía y el café
+    // escribía con la pantalla todavía en blanco, y al aparecer la web la animación ya estaba terminada.
+    let liberada = false;
+    const liberar = () => { if (liberada) return; liberada = true; requestAnimationFrame(() => requestAnimationFrame(arrancar)); };
+    const trasPintar = () => {
+      if (performance.getEntriesByName('first-contentful-paint').length) return liberar();
+      try { new PerformanceObserver((l, o) => { o.disconnect(); liberar(); }).observe({ type: 'paint', buffered: true }); } catch (e) { liberar(); }
+    };
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(trasPintar, trasPintar);
+    setTimeout(liberar, 3500);   // por si algo tarda demasiado: nunca se queda sin empezar
+  }
+  function arrancar() {
+    hero.classList.add('va');
     taza.addEventListener('animationend', animar, { once: true });
     // Ordenador: mientras la taza cae ya va soltando café (gotas y un chorrito que caen con su peso)
     if (matchMedia('(min-width: 761px)').matches) {
@@ -764,15 +782,44 @@ document.querySelectorAll('[data-fotos]').forEach(b => b.addEventListener('click
   update();
 })();
 
-/* Cinta de reseñas del inicio */
+/* Cinta de reseñas del inicio: pasa sola sin pararse y sigue al scroll como las fotos
+   (al bajar la página suben, al subirla bajan; en el móvil, de lado) */
 (() => {
-  const pista = document.querySelector('.resenas__pista');
-  if (!pista || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cinta = document.querySelector('.resenas__cinta');
+  const pista = cinta && cinta.querySelector('.resenas__pista');
+  if (!pista) return;
   // se duplica una vez para que el bucle no tenga saltos; las copias no las leen los lectores de pantalla
   [...pista.children].forEach(n => { const c = n.cloneNode(true); c.setAttribute('aria-hidden', 'true'); pista.appendChild(c); });
-  // misma velocidad en cualquier pantalla (unos 40 px por segundo)
-  const ajustar = () => pista.style.setProperty('--dur', Math.round(pista.scrollWidth / 2 / 40) + 's');
-  ajustar(); addEventListener('resize', ajustar);
+  cinta.classList.add('es-movil');
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // las medidas se toman solo al cargar y al cambiar el tamaño (medir en cada fotograma obliga
+  // al navegador a recalcular toda la página y la web va a tirones, sobre todo en el móvil)
+  let v = true, mitad = 0, visible = true;
+  const medir = () => {
+    const cs = getComputedStyle(pista);
+    v = cs.flexDirection === 'column';
+    const hueco = parseFloat(v ? cs.rowGap : cs.columnGap) || 0;
+    mitad = ((v ? pista.scrollHeight : pista.scrollWidth) + hueco) / 2;
+  };
+  medir();
+  addEventListener('resize', medir);
+  addEventListener('load', medir);
+  if ('ResizeObserver' in window) new ResizeObserver(medir).observe(pista);
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(cinta);
+  let pos = 0, empuje = 0, ultimoY = scrollY, antes = performance.now();
+  // el scroll empuja en su mismo sentido: bajar la página las sube, subirla las baja
+  addEventListener('scroll', () => { const dy = scrollY - ultimoY; ultimoY = scrollY; if (visible) empuje = Math.max(-900, Math.min(900, empuje + dy * 6)); }, { passive: true });
+  const paso = t => {
+    const dt = Math.min(0.05, (t - antes) / 1000); antes = t;
+    if (visible) {
+      empuje *= Math.pow(0.03, dt);                      // el empujón se frena poco a poco
+      pos -= ((quieto ? 0 : (v ? 24 : 34)) + empuje) * dt;
+      if (mitad > 0) pos = ((pos % mitad) - mitad) % mitad;   // siempre entre -mitad y 0: bucle sin saltos
+      pista.style.transform = v ? `translate3d(0,${pos}px,0)` : `translate3d(${pos}px,0,0)`;
+    }
+    requestAnimationFrame(paso);
+  };
+  requestAnimationFrame(paso);
 })();
 
 /* Galería: filtros */
@@ -799,17 +846,27 @@ document.querySelectorAll('[data-fotos]').forEach(b => b.addEventListener('click
     const datos = [...filas].map(fila => {
       const pista = fila.querySelector('.gv__pista');
       [...pista.children].forEach(n => { const c = n.cloneNode(true); c.classList.add('is-clone'); c.setAttribute('aria-hidden', 'true'); pista.appendChild(c); });
-      return { fila, pista, dir: +fila.dataset.sentido, x: 0, arrastre: null };
+      return { fila, pista, dir: +fila.dataset.sentido, x: 0, arrastre: null, mitad: 0, visible: true };
     });
+    // medidas solo al cargar y al cambiar el tamaño (no en cada fotograma: eso hacía ir la web a tirones)
+    const medir = () => datos.forEach(d => { d.mitad = d.pista.scrollWidth / 2; });
+    medir();
+    addEventListener('resize', medir);
+    addEventListener('load', medir);
+    if ('ResizeObserver' in window) { const ro = new ResizeObserver(medir); datos.forEach(d => ro.observe(d.pista)); }
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => { const d = datos.find(x => x.fila === e.target); if (d) d.visible = e.isIntersecting; }));
+      datos.forEach(d => io.observe(d.fila));
+    }
     let ultimoY = scrollY, empuje = 0, antes = performance.now();
     addEventListener('scroll', () => { empuje = Math.min(empuje + Math.abs(scrollY - ultimoY) * 0.9, 900); ultimoY = scrollY; }, { passive: true });
     const paso = t => {
       const dt = Math.min(0.05, (t - antes) / 1000); antes = t;
       empuje *= Math.pow(0.04, dt);                       // el empujón del scroll se frena poco a poco
       datos.forEach(d => {
-        const mitad = d.pista.scrollWidth / 2;
+        if (!d.visible && !d.arrastre) return;           // fuera de pantalla no se mueve ni gasta
         if (!d.arrastre) d.x += d.dir * (34 + empuje) * dt;
-        d.x = ((d.x % mitad) - mitad) % mitad;            // siempre entre -mitad y 0: bucle sin saltos
+        if (d.mitad > 0) d.x = ((d.x % d.mitad) - d.mitad) % d.mitad;   // siempre entre -mitad y 0: bucle sin saltos
         d.pista.style.transform = `translate3d(${d.x}px,0,0)`;
       });
       requestAnimationFrame(paso);
@@ -1002,4 +1059,14 @@ document.querySelectorAll('[data-fotos]').forEach(b => b.addEventListener('click
     pintar();
   }));
   pintar();
+})();
+
+/* Mapas: se cargan al acercarse (el mapa de Google pesa mucho y en el móvil frenaba la primera carga) */
+(() => {
+  const mapas = document.querySelectorAll('iframe[data-src]');
+  if (!mapas.length) return;
+  const poner = m => { if (m.dataset.src) { m.src = m.dataset.src; m.removeAttribute('data-src'); } };
+  if (!('IntersectionObserver' in window)) return mapas.forEach(poner);
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { poner(e.target); io.unobserve(e.target); } }), { rootMargin: '600px 0px' });
+  mapas.forEach(m => io.observe(m));
 })();

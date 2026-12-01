@@ -1961,3 +1961,52 @@ html[data-fondo="blanco"] .fondo-sel button[aria-pressed="true"] { background: #
 html[data-fondo="blanco"] { --bg: #fff; --almond: #E9E2D4; }
 html[data-fondo="blanco"] .ribbon { background: #fff; }
 @media (max-width: 760px) { .footer__bottom { padding-bottom: 84px; } .footer__bottom .fondo-sel { justify-content: flex-start; } }
+
+/* ===== Inicio: cada sección con su propio formato ===== */
+/* «¿Celebras algo?»: foto a la derecha (Julia, justo antes, la tiene a la izquierda) */
+@media (min-width: 1021px) {
+  .bloque--azul .order { grid-template-columns: 1.1fr 1fr; }
+  .bloque--azul .order > .order__img { order: 2; }
+}
+/* Reseñas: dos columnas, tarjetas que suben despacio a la izquierda y el texto a la derecha */
+.resenas--lado { text-align: left; }
+.resenas--lado .resenas__lado .resenas__cab { max-width: 46ch; margin: 0; }
+.resenas--lado .resenas__sub { margin: 16px 0 0; }
+.resenas--lado .resenas__acciones { justify-content: flex-start; margin-top: 30px; }
+@media (min-width: 901px) {
+  .resenas__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 110px); align-items: center; }
+  .resenas--lado .resenas__cinta {
+    height: clamp(480px, 62vh, 600px); padding: 0 6px; margin: 0;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+            mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+  }
+  .resenas--lado .resenas__pista { flex-direction: column; width: auto; gap: 18px; padding: 10px 0; animation-name: resenas-suben; }
+  .resenas--lado .resena { width: auto; max-width: 460px; margin-inline: auto; }
+}
+@keyframes resenas-suben { to { transform: translateY(calc(-50% - 9px)); } }
+@media (max-width: 900px) {
+  .resenas__grid { display: flex; flex-direction: column-reverse; gap: 28px; }
+  .resenas--lado .resenas__cinta { margin-inline: calc(-1 * var(--pad, 20px)); }
+}
+
+/* ===== Fondo blanco en toda la web (el crema de la marca se queda en logos y textos sobre burdeos) ===== */
+:root { --bg: #fff; }
+html, body { background: #fff; }
+.ribbon { background: #fff; }
+
+/* ===== Precios solo en el cartel de encargos (carta e inicio); en el resto de la carta, ocultos de momento ===== */
+.menu-cat .precio, .items .precio { display: none !important; }
+.carta-texto .items li, .items li { grid-template-columns: minmax(0, 1fr); }
+
+/* ===== Reseñas: el movimiento lo lleva site.js (pasan solas y siguen al scroll, sin pararse) ===== */
+.resenas__cinta.es-movil .resenas__pista { animation: none !important; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .resenas__cinta.es-movil { overflow: hidden; } }
+/* la florecita de «lo que sale del horno» no pisa la letra en el móvil */
+@media (max-width: 760px) { .h2 .deco-title { margin-left: .28em; } }
+
+/* ===== Logo de Instagram al lado de cada enlace (toma el color del texto) ===== */
+.ig-logo { display: inline-block; width: 1em; height: 1em; flex: 0 0 auto; vertical-align: -.15em; margin-right: .42em; }
+.ig-logo--fin { margin: 0 0 0 .5em; }
+
+/* ===== Portada: nada se mueve hasta que la página se ve de verdad (site.js pone .va) ===== */
+.js .portada-cafe:not(.va) *, .js .portada-cafe:not(.va) *::before, .js .portada-cafe:not(.va) *::after { animation-play-state: paused !important; }

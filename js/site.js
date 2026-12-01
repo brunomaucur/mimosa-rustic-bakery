@@ -1073,3 +1073,11 @@ document.querySelectorAll('[data-fotos]').forEach(b => b.addEventListener('click
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { poner(e.target); io.unobserve(e.target); } }), { rootMargin: '600px 0px' });
   mapas.forEach(m => io.observe(m));
 })();
+
+/* Cinta de logos «mimosa»: no se mueve mientras no se ve (ahorra trabajo al móvil) */
+(() => {
+  const cintas = document.querySelectorAll('.ribbon');
+  if (!cintas.length || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('fuera', !e.isIntersecting)), { rootMargin: '100px 0px' });
+  cintas.forEach(c => { c.classList.add('fuera'); io.observe(c); });
+})();

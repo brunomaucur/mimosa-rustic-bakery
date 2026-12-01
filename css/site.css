@@ -302,7 +302,7 @@ figcaption b { font-weight: 500; color: var(--ink); }
 /* Mantel real de fondo */
 .mantel {
   position: relative;
-  background: #c89a49 url("../img/mantel.jpg") center / cover;
+  background: #c89a49 url("../img/mantel.webp") center / cover;
   padding: clamp(80px, 12vw, 150px) 0;
 }
 .mantel::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(30, 20, 10, .1), rgba(30, 20, 10, .0)); }
@@ -391,7 +391,7 @@ address { font-style: normal; }
 .footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: 15px; }
 .footer a:hover { color: var(--paper); }
 .footer__bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 26px; font-size: 13px; color: rgba(251, 248, 243, .45); }
-.gingham-strip { height: 14px; background: url("../img/mantel.jpg") center / 900px auto; }
+.gingham-strip { height: 14px; background: url("../img/mantel.webp") center / 900px auto; }
 
 /* ---------- Revelados al hacer scroll ---------- */
 .js [data-reveal] { opacity: 0; transform: translateY(34px); transition: opacity 1.1s var(--ease), transform 1.1s var(--ease); transition-delay: var(--d, 0s); }

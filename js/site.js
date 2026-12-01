@@ -843,14 +843,18 @@ document.querySelectorAll('[data-fotos]').forEach(b => b.addEventListener('click
   const botones = document.querySelectorAll('.galeria__filtro');
   const fotos = document.querySelectorAll('.galeria__foto');
   if (!botones.length) return;
+  // las fotos que ya pasan en las cintas de arriba no se repiten en «Todo»; al filtrar sí salen, para que cada filtro esté completo
+  const enCinta = new Set([...document.querySelectorAll('.gv__pista img')].map(i => i.getAttribute('src')));
+  fotos.forEach(el => { const i = el.querySelector('img'); if (i && enCinta.has(i.getAttribute('src'))) el.classList.add('en-cinta'); });
+  const filtrar = f => fotos.forEach(el => {
+    const ver = f === 'todo' ? !el.classList.contains('en-cinta') : el.dataset.cat === f;
+    el.hidden = !ver;
+    el.dataset.zoom = ver ? 'galeria' : 'galeria-oculta';
+  });
+  filtrar('todo');
   botones.forEach(b => b.addEventListener('click', () => {
-    const f = b.dataset.filtro;
     botones.forEach(x => { const on = x === b; x.classList.toggle('is-activo', on); x.setAttribute('aria-pressed', String(on)); });
-    fotos.forEach(el => {
-      const ver = f === 'todo' || el.dataset.cat === f;
-      el.hidden = !ver;
-      el.dataset.zoom = ver ? 'galeria' : 'galeria-oculta';
-    });
+    filtrar(b.dataset.filtro);
   }));
 })();
 

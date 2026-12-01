@@ -2034,3 +2034,19 @@ html, body { background: #fff; }
 
 /* Lienzo donde se dibuja el café mientras cae (solo del tamaño del chorro; al terminar se quita) */
 .cafe-lienzo { position: absolute; z-index: 1; pointer-events: none; }
+
+/* ===== Móvil: mantel vectorial (nítido a cualquier tamaño) =====
+   La foto del mantel es horizontal (2160 × 1080) y en un móvil vertical se estiraba más del doble: se veía pixelada.
+   En el móvil se usa el patrón del manual de marca, con una veladura crema muy suave para que tenga el tono de la foto. */
+@media (max-width: 760px) {
+  .hero--marca, .chapter--oro {
+    background: linear-gradient(rgba(233, 226, 212, .18), rgba(233, 226, 212, .18)), url("../img/marca/pattern-vichy-oro.svg") center / cover no-repeat, var(--almond);
+  }
+  .chapter--azul, .mantel--marca, [data-page="nosotros"] .band {
+    background: linear-gradient(rgba(233, 226, 212, .18), rgba(233, 226, 212, .18)), url("../img/marca/pattern-vichy-azul.svg") center / cover no-repeat, var(--almond);
+  }
+  .chapter--melocoton, .mesa, [data-page="visitanos"] .mantel {
+    background: linear-gradient(rgba(233, 226, 212, .18), rgba(233, 226, 212, .18)), url("../img/marca/pattern-vichy-melocoton.svg") center / cover no-repeat, var(--almond);
+  }
+  .chapter--burdeos { background: url("../img/marca/pattern-vichy-burdeos.svg") center / cover no-repeat, var(--bordeaux); }
+}

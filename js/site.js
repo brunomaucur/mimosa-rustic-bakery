@@ -423,6 +423,16 @@ const MIMOSA_TELEFONO = '+34 686 80 82 20'; // p. ej. '+34 600 000 000'; mientra
       svg.appendChild(c);
       gotas.push(c);
     });
+    // El dibujo ocupa solo la zona por donde pasa el chorro (antes, toda la portada): mientras cae el café,
+    // el móvil repinta un trozo mucho más pequeño. El trazo sigue siendo el mismo dibujo vectorial.
+    const xs = [], ys = [];
+    izq.concat(der2).forEach(([x, y]) => { xs.push(x); ys.push(y); });
+    gotas.forEach(c => { const r = +c.getAttribute('r'), cx = +c.getAttribute('cx'), cy = +c.getAttribute('cy'); xs.push(cx - r, cx + r); ys.push(cy - r, cy + r); });
+    const bx = Math.floor(Math.min(...xs) - wIni), by = Math.floor(Math.min(...ys) - wIni);
+    const bw = Math.ceil(Math.max(...xs) + wIni) - bx, bh = Math.ceil(Math.max(...ys) + wIni) - by;
+    svg.setAttribute('viewBox', `${bx} ${by} ${bw} ${bh}`);
+    svg.style.cssText = `left:${bx}px;top:${by}px;width:${bw}px;height:${bh}px;right:auto;bottom:auto`;
+    svg.dataset.hw = h.width; svg.dataset.hh = h.height;
     return { p: svg.querySelector('.cafe-revela'), gotas, ancho: l.width };
   }
 
@@ -442,7 +452,7 @@ const MIMOSA_TELEFONO = '+34 686 80 82 20'; // p. ej. '+34 600 000 000'; mientra
     const fin = svg.querySelector('circle');
     const ex = l.left - h.left + l.width * 0.03, ey = l.top - h.top + l.height * 0.62;
     const llega = fin && Math.hypot(+fin.getAttribute('cx') - ex, +fin.getAttribute('cy') - ey) < Math.max(24, l.height * 0.4);
-    return llega && Math.hypot(x0 - mx, y0 - my) < Math.max(40, b.width * 1.5) &&Math.abs(vb.width - h.width) < 2 && Math.abs(vb.height - h.height) < 2 && l.height > 0;
+    return llega && Math.hypot(x0 - mx, y0 - my) < Math.max(40, b.width * 1.5) && vb.width > 0 && Math.abs(+svg.dataset.hw - h.width) < 2 && Math.abs(+svg.dataset.hh - h.height) < 2 && l.height > 0;
   }
   // Si algo no cuadra, se deja todo dibujado y en su sitio (sin repetir la animación)
   function sanear() {

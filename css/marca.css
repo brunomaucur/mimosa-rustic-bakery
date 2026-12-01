@@ -2031,3 +2031,6 @@ html, body { background: #fff; }
 .js .vierte.is-writing .deco:not(.deco--ovalo) { animation-iteration-count: 1, 4; }
 /* Cinta de logos «mimosa»: parada mientras no está en pantalla (site.js pone .fuera) */
 .ribbon.fuera .ribbon__track { animation-play-state: paused; }
+
+/* Lienzo donde se dibuja el café mientras cae (solo del tamaño del chorro; al terminar se quita) */
+.cafe-lienzo { position: absolute; z-index: 1; pointer-events: none; }

@@ -349,7 +349,7 @@ const MIMOSA_TELEFONO = '+34 686 80 82 20'; // p. ej. '+34 600 000 000'; mientra
   const VEL = 520; // px por segundo: misma velocidad en el hilo y en las letras
   let dibujado = false;
 
-  function construir() {
+  function construir(soloDatos) {
     const h = hero.getBoundingClientRect();
     const b = boca.getBoundingClientRect();
     const l = logo.getBoundingClientRect();
@@ -394,36 +394,28 @@ const MIMOSA_TELEFONO = '+34 686 80 82 20'; // p. ej. '+34 600 000 000'; mientra
       izq.push([x - ty * w, y + tx * w]);
       der2.push([x + ty * w * (0.92 + 0.08 * Math.sin(t * 17)), y - tx * w * (0.92 + 0.08 * Math.sin(t * 17))]);
     }
-    const pts = izq.concat(der2.reverse()).map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`);
-    const id = 'cafe-m' + Math.round(Math.random() * 1e6);
-    svg.innerHTML = `
-      <defs>
-        <mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="${h.width}" height="${h.height}">
-          <path class="cafe-revela" d="${centro}" fill="none" stroke="#fff" stroke-width="${wIni * 2.2}" stroke-linecap="round"/>
-        </mask>
-      </defs>
-      <g mask="url(#${id})">
-        <g>
-          <polygon points="${pts.join(' ')}" fill="var(--bordeaux)"/>
-          <circle cx="${e.x}" cy="${e.y}" r="${wFin / 2}" fill="var(--bordeaux)"/>
-        </g>
-        <path d="${centro}" fill="none" stroke="#E9E2D4" stroke-opacity=".22" stroke-width="${Math.max(1.5, wFin * 0.28)}" stroke-linecap="round" transform="translate(${-wFin * 0.25} ${-wFin * 0.3})"/>
-      </g>`;
     // Gotitas que salpican junto al chorro
-    const gotas = [];
-    [[.18, 1.6, .05], [.33, -1.9, .035], [.52, 1.7, .04], [.68, -1.5, .03], [.84, 1.8, .035]].forEach(([t, lado, r]) => {
+    const gotas = [[.18, 1.6, .05], [.33, -1.9, .035], [.52, 1.7, .04], [.68, -1.5, .03], [.84, 1.8, .035]].map(([t, lado, r]) => {
       let tx = der(t, 'x'), ty = der(t, 'y'); const n = Math.hypot(tx, ty) || 1; tx /= n; ty /= n;
       const w = (wFin + (wIni - wFin) * Math.pow(1 - t, 2.2)) / 2;
-      const c = document.createElementNS(NS, 'circle');
-      c.setAttribute('cx', bez(t, 'x') - ty * w * lado);
-      c.setAttribute('cy', bez(t, 'y') + tx * w * lado);
-      c.setAttribute('r', Math.max(2, l.height * r));
-      c.setAttribute('fill', 'var(--bordeaux)');
-      c.dataset.t = t;
-      svg.appendChild(c);
-      gotas.push(c);
+      return { t, x: bez(t, 'x') - ty * w * lado, y: bez(t, 'y') + tx * w * lado, r: Math.max(2, l.height * r) };
     });
-    return { p: svg.querySelector('.cafe-revela'), gotas, ancho: l.width };
+    const centroPts = [];
+    for (let i = 0; i <= N; i++) centroPts.push([bez(i / N, 'x'), bez(i / N, 'y')]);
+    const geo = { izq, der: der2, centro, centroPts, e, wFin, gotas, h, ancho: l.width };
+    if (!soloDatos) pintarFinal(geo);
+    return geo;
+  }
+
+  // El chorro ya terminado y quieto: se pinta una sola vez
+  function pintarFinal(g) {
+    const pts = g.izq.concat([...g.der].reverse()).map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+    svg.setAttribute('viewBox', `0 0 ${g.h.width} ${g.h.height}`);
+    svg.innerHTML = `
+      <polygon points="${pts}" fill="var(--bordeaux)"/>
+      <circle cx="${g.e.x}" cy="${g.e.y}" r="${g.wFin / 2}" fill="var(--bordeaux)"/>
+      <path d="${g.centro}" fill="none" stroke="#E9E2D4" stroke-opacity=".22" stroke-width="${Math.max(1.5, g.wFin * 0.28)}" stroke-linecap="round" transform="translate(${-g.wFin * 0.25} ${-g.wFin * 0.3})"/>
+      ${g.gotas.map(o => `<circle cx="${o.x}" cy="${o.y}" r="${o.r}" fill="var(--bordeaux)"/>`).join('')}`;
   }
 
   // Pone la taza en su sitio final (por si el navegador dejó la caída a medias)
@@ -453,6 +445,7 @@ const MIMOSA_TELEFONO = '+34 686 80 82 20'; // p. ej. '+34 600 000 000'; mientra
 
   function finalEstatico() {
     tazaEnSuSitio();
+    if (lienzo) { lienzo.remove(); lienzo = null; }
     construir();
     logo.classList.add('is-writing');
     logo.getAnimations().forEach(a => a.finish());
@@ -461,21 +454,86 @@ const MIMOSA_TELEFONO = '+34 686 80 82 20'; // p. ej. '+34 600 000 000'; mientra
   }
 
   let empezado = false;
+  let lienzo = null;
+  // El café se dibuja en un lienzo del tamaño justo del chorro, añadiendo cada fotograma el trocito nuevo.
+  // Antes se descubría con una máscara del tamaño de toda la portada y el iPhone la repintaba entera
+  // en cada fotograma: el líquido iba a saltos. Al terminar queda el mismo dibujo quieto de siempre.
   function animar() {
     if (empezado) return;
     empezado = true;
     tazaEnSuSitio();
-    const { p, gotas, ancho } = construir();
-    const len = p.getTotalLength();
+    const g = construir(true);
+    svg.textContent = '';
+    const C = g.centroPts, N = C.length - 1;
+    const acum = [0];
+    for (let i = 1; i <= N; i++) acum.push(acum[i - 1] + Math.hypot(C[i][0] - C[i - 1][0], C[i][1] - C[i - 1][1]));
+    const len = acum[N];
     const t1 = Math.max(650, len / VEL * 1000);
-    const t2 = Math.max(1400, ancho * 1.08 / VEL * 1000);
-    p.style.strokeDasharray = len;
-    p.style.strokeDashoffset = len;
-    p.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }],
-      { duration: t1, delay: 120, easing: 'cubic-bezier(.35,0,.9,1)', fill: 'forwards' });
-    gotas.forEach(g => g.animate([{ opacity: 0, transform: 'scale(0)' }, { opacity: 1, transform: 'scale(1.3)', offset: .5 }, { opacity: 1, transform: 'scale(1)' }],
-      { duration: 380, delay: 120 + t1 * (+g.dataset.t) + 60, easing: 'ease-out', fill: 'backwards' }));
-    gotas.forEach(g => { g.style.transformBox = 'fill-box'; g.style.transformOrigin = 'center'; });
+    const t2 = Math.max(1400, g.ancho * 1.08 / VEL * 1000);
+    // lienzo justo del tamaño de la zona por donde pasa el café
+    const xs = [], ys = [];
+    g.izq.concat(g.der).forEach(([x, y]) => { xs.push(x); ys.push(y); });
+    g.gotas.forEach(o => { xs.push(o.x - o.r, o.x + o.r); ys.push(o.y - o.r, o.y + o.r); });
+    const x0 = Math.floor(Math.min(...xs) - 8), y0 = Math.floor(Math.min(...ys) - 8);
+    const cw = Math.ceil(Math.max(...xs) + 8) - x0, ch = Math.ceil(Math.max(...ys) + 8) - y0;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    lienzo = document.createElement('canvas');
+    lienzo.className = 'cafe-lienzo'; lienzo.setAttribute('aria-hidden', 'true');
+    lienzo.width = Math.round(cw * dpr); lienzo.height = Math.round(ch * dpr);
+    lienzo.style.cssText = `left:${x0}px;top:${y0}px;width:${cw}px;height:${ch}px`;
+    svg.after(lienzo);
+    const ctx = lienzo.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, -x0 * dpr, -y0 * dpr);
+    const color = getComputedStyle(hero).getPropertyValue('--bordeaux').trim() || '#572326';
+    // mismo ritmo que antes: avanza por distancia con la misma curva de velocidad
+    const reloj = new Animation(new KeyframeEffect(null, null, { duration: t1, delay: 120, easing: 'cubic-bezier(.35,0,.9,1)', fill: 'both' }), document.timeline);
+    reloj.play();
+    const inicio = performance.now();
+    const mezcla = (a, b, f) => [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+    const dibujar = () => {
+      if (!lienzo) return;
+      const pr = reloj.effect.getComputedTiming().progress || 0;
+      const meta = len * pr;
+      let k = 0; while (k < N && acum[k + 1] <= meta) k++;
+      const f = k < N ? (meta - acum[k]) / ((acum[k + 1] - acum[k]) || 1) : 0;
+      ctx.clearRect(x0, y0, cw, ch);
+      ctx.fillStyle = color;
+      if (meta > 0) {
+        const iz = k < N ? mezcla(g.izq[k], g.izq[k + 1], f) : g.izq[N];
+        const de = k < N ? mezcla(g.der[k], g.der[k + 1], f) : g.der[N];
+        const c = k < N ? mezcla(C[k], C[k + 1], f) : C[N];
+        ctx.beginPath();
+        ctx.moveTo(g.izq[0][0], g.izq[0][1]);
+        for (let i = 1; i <= k; i++) ctx.lineTo(g.izq[i][0], g.izq[i][1]);
+        ctx.lineTo(iz[0], iz[1]); ctx.lineTo(de[0], de[1]);
+        for (let i = k; i >= 0; i--) ctx.lineTo(g.der[i][0], g.der[i][1]);
+        ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.arc(c[0], c[1], Math.hypot(iz[0] - de[0], iz[1] - de[1]) / 2, 0, Math.PI * 2); ctx.fill();   // punta redondeada
+        ctx.save();                                                                                                    // brillo fino del líquido
+        ctx.translate(-g.wFin * 0.25, -g.wFin * 0.3);
+        ctx.strokeStyle = 'rgba(233,226,212,.22)'; ctx.lineWidth = Math.max(1.5, g.wFin * 0.28); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.beginPath(); ctx.moveTo(C[0][0], C[0][1]);
+        for (let i = 1; i <= k; i++) ctx.lineTo(C[i][0], C[i][1]);
+        ctx.lineTo(c[0], c[1]); ctx.stroke();
+        ctx.restore();
+      }
+      // gotitas: saltan con un pequeño rebote cuando pasa el chorro
+      const ahora = performance.now() - inicio;
+      let quedan = false;
+      g.gotas.forEach(o => {
+        const d = ahora - (120 + t1 * o.t + 60);
+        if (d < 380) quedan = true;
+        if (d <= 0) return;
+        const q = Math.min(1, d / 380), s = 1 - (1 - q) * (1 - q);
+        const esc = s < .5 ? s / .5 * 1.3 : 1.3 - (s - .5) / .5 * .3;
+        ctx.globalAlpha = Math.min(1, s / .5);
+        ctx.beginPath(); ctx.arc(o.x, o.y, o.r * esc, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = 1;
+      });
+      if (pr >= 1 && !quedan) { pintarFinal(g); lienzo.remove(); lienzo = null; return; }
+      requestAnimationFrame(dibujar);
+    };
+    requestAnimationFrame(dibujar);
     logo.style.animationDuration = t2 + 'ms';
     logo.style.animationTimingFunction = 'cubic-bezier(.15,.3,.45,1)';
     logo.querySelectorAll('.deco').forEach(d => d.style.setProperty('--t', Math.round((+d.dataset.at || 0) * t2) + 'ms'));

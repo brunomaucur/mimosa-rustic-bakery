@@ -2010,3 +2010,19 @@ html, body { background: #fff; }
 
 /* ===== Portada: nada se mueve hasta que la página se ve de verdad (site.js pone .va) ===== */
 .js .portada-cafe:not(.va) *, .js .portada-cafe:not(.va) *::before, .js .portada-cafe:not(.va) *::after { animation-play-state: paused !important; }
+
+/* ===== Fluidez en el móvil (iPhone sobre todo) =====
+   Los filtros (sombras con filter, desenfoques) y los recortes con clip-path se vuelven a pintar en cada
+   fotograma cuando algo se mueve cerca: en el iPhone eso hacía «vibrar» el botón Visítanos y el scroll
+   iba a tirones. En pantallas táctiles se quitan o se cambian por efectos que el móvil mueve sin pintar. */
+.scroll-cue::after { top: 0; animation-name: cue-t; }
+@keyframes cue-t { from { transform: translateY(-100%); } to { transform: translateY(200%); } }
+@media (hover: none), (max-width: 760px) {
+  body .hero .firma-btn--outline { filter: none; --firma-fill: #f7f2e8; }
+  .vit__eti::before { filter: none; box-shadow: none; }
+  .g-nota { -webkit-backdrop-filter: none; backdrop-filter: none; background: #fbf7f0; }
+  .visita__mapa iframe, .map iframe { filter: none; }
+  .js [data-reveal="img"] { clip-path: none; opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
+  .js [data-reveal="img"].is-in { opacity: 1; transform: none; }
+  .js [data-reveal="img"] img, .js [data-reveal="img"].is-in img { transform: none; transition: none; }
+}

@@ -62,14 +62,17 @@
   const revealCheck = () => {
     ticking = false;
     const limit = innerHeight * 0.94;
-    pending = pending.filter(el => {
+    // primero se miden todas las posiciones y después se cambian las clases: mezclar medir y cambiar
+    // obligaba al móvil a recalcular la página una vez por cada elemento y el scroll iba a tirones
+    const tops = pending.map(el => {
       // En la mesa de la portada las cosas llegan desde fuera (la carta desde muy abajo):
       // se cuenta la posición de la mesa, no la del objeto desplazado, y llegan todas juntas
       const mesa = el.closest('.mesa__in');
-      const top = mesa ? mesa.getBoundingClientRect().top + innerHeight * 0.3 : el.getBoundingClientRect().top;
-      if (top < limit) { el.classList.add('is-in'); return false; }
-      return true;
+      return mesa ? mesa.getBoundingClientRect().top + innerHeight * 0.3 : el.getBoundingClientRect().top;
     });
+    const entran = [];
+    pending = pending.filter((el, i) => { if (tops[i] < limit) { entran.push(el); return false; } return true; });
+    entran.forEach(el => el.classList.add('is-in'));
     if (!pending.length) { removeEventListener('scroll', onRevealScroll); removeEventListener('resize', onRevealScroll); }
   };
   const onRevealScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(revealCheck); } };

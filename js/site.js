@@ -26,7 +26,17 @@ const I18N = {
         abiertoAhora: 'Aperto ora · fino alle 17', abrimosHoy: 'Apriamo oggi alle 9', abrimosManana: 'Apriamo domani alle 9', abrimosDia: d => `Apriamo ${d} alle 9`,
         waTarta: 'Ciao Mimosa, vorrei ordinare una torta.', encargoHola: 'Ciao Mimosa, vorrei fare un ordine:', encargo: 'Ordine', tamano: 'Dimensione', fecha: 'Data', ocasion: 'Occasione', detalles: 'Dettagli', soy: n => `Mi chiamo ${n}.`, porConcretar: 'da definire',
         lbCerrar: 'Chiudi', lbAnterior: 'Precedente', lbSiguiente: 'Successiva', llamar: 'Chiama', verCarta: 'Vedi il menù', pequena: 'Piccola', normal: 'Normale',
-        calElige: 'Scegli un giorno', calElegir: 'Scegli una data', calAnt: 'Mese precedente', calSig: 'Mese successivo', calSemana: ['L', 'M', 'M', 'G', 'V', 'S', 'D'], calNota: 'Siamo aperti dal mercoledì alla domenica. Ordini con 3 giorni di anticipo.', idioma: 'Lingua' }
+        calElige: 'Scegli un giorno', calElegir: 'Scegli una data', calAnt: 'Mese precedente', calSig: 'Mese successivo', calSemana: ['L', 'M', 'M', 'G', 'V', 'S', 'D'], calNota: 'Siamo aperti dal mercoledì alla domenica. Ordini con 3 giorni di anticipo.', idioma: 'Lingua' },
+  sv: { loc: 'sv-SE', nombre: 'sueco', menu: 'Meny', cerrar: 'Stäng', dias: ['söndag', 'måndag', 'tisdag', 'onsdag', 'torsdag', 'fredag', 'lördag'],
+        abiertoAhora: 'Öppet nu · till 17.00', abrimosHoy: 'Vi öppnar i dag kl. 9', abrimosManana: 'Vi öppnar i morgon kl. 9', abrimosDia: d => `Vi öppnar på ${d} kl. 9`,
+        waTarta: 'Hej Mimosa, jag skulle vilja beställa en tårta.', encargoHola: 'Hej Mimosa, jag skulle vilja göra en beställning:', encargo: 'Beställning', tamano: 'Storlek', fecha: 'Datum', ocasion: 'Tillfälle', detalles: 'Detaljer', soy: n => `Jag heter ${n}.`, porConcretar: 'inte bestämt än',
+        lbCerrar: 'Stäng', lbAnterior: 'Föregående', lbSiguiente: 'Nästa', llamar: 'Ring', verCarta: 'Se menyn', pequena: 'Liten', normal: 'Normal',
+        calElige: 'Välj en dag', calElegir: 'Välj datum', calAnt: 'Föregående månad', calSig: 'Nästa månad', calSemana: ['M', 'T', 'O', 'T', 'F', 'L', 'S'], calNota: 'Vi har öppet onsdag till söndag. Beställ minst 3 dagar i förväg.', idioma: 'Språk' },
+  no: { loc: 'nb-NO', nombre: 'noruego', menu: 'Meny', cerrar: 'Lukk', dias: ['søndag', 'mandag', 'tirsdag', 'onsdag', 'torsdag', 'fredag', 'lørdag'],
+        abiertoAhora: 'Åpent nå · til 17.00', abrimosHoy: 'Vi åpner i dag kl. 9', abrimosManana: 'Vi åpner i morgen kl. 9', abrimosDia: d => `Vi åpner på ${d} kl. 9`,
+        waTarta: 'Hei Mimosa, jeg vil gjerne bestille en kake.', encargoHola: 'Hei Mimosa, jeg vil gjerne legge inn en bestilling:', encargo: 'Bestilling', tamano: 'Størrelse', fecha: 'Dato', ocasion: 'Anledning', detalles: 'Detaljer', soy: n => `Jeg heter ${n}.`, porConcretar: 'ikke bestemt ennå',
+        lbCerrar: 'Lukk', lbAnterior: 'Forrige', lbSiguiente: 'Neste', llamar: 'Ring', verCarta: 'Se menyen', pequena: 'Liten', normal: 'Normal',
+        calElige: 'Velg en dag', calElegir: 'Velg dato', calAnt: 'Forrige måned', calSig: 'Neste måned', calSemana: ['M', 'T', 'O', 'T', 'F', 'L', 'S'], calNota: 'Vi har åpent onsdag til søndag. Bestill minst 3 dager i forveien.', idioma: 'Språk' }
 };
 const T = k => { const d = I18N[MIMOSA_LANG] || I18N.es; return k in d ? d[k] : I18N.es[k]; };
 (() => {

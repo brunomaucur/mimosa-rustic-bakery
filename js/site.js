@@ -505,7 +505,10 @@ const MIMOSA_TELEFONO = '+34 686 80 82 20'; // p. ej. '+34 600 000 000'; mientra
       if (performance.getEntriesByName('first-contentful-paint').length) return liberar();
       try { new PerformanceObserver((l, o) => { o.disconnect(); liberar(); }).observe({ type: 'paint', buffered: true }); } catch (e) { liberar(); }
     };
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(trasPintar, trasPintar);
+    // espera a las letras como mucho 600 ms: antes esperaba a todas (también las de Google, que la portada no usa)
+    // y la primera vez, con 4G, el mantel se quedaba vacío 2-3 segundos antes de que cayera la taza
+    const letras = document.fonts ? Promise.race([document.fonts.ready, new Promise(z => setTimeout(z, 600))]) : Promise.resolve();
+    letras.then(trasPintar, trasPintar);
     setTimeout(liberar, 3500);   // por si algo tarda demasiado: nunca se queda sin empezar
   }
   function arrancar() {

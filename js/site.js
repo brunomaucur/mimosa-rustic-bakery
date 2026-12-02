@@ -839,8 +839,7 @@ document.querySelectorAll('[data-fotos]').forEach(b => b.addEventListener('click
   update();
 })();
 
-/* Cinta de reseñas del inicio: pasa sola sin pararse y sigue al scroll como las fotos
-   (al bajar la página suben, al subirla bajan; en el móvil, de lado) */
+/* Cinta de reseñas del inicio: pasa sola sin pararse, a velocidad fija (en el móvil, de lado) */
 (() => {
   const cinta = document.querySelector('.resenas__cinta');
   const pista = cinta && cinta.querySelector('.resenas__pista');
@@ -863,14 +862,12 @@ document.querySelectorAll('[data-fotos]').forEach(b => b.addEventListener('click
   addEventListener('load', medir);
   if ('ResizeObserver' in window) new ResizeObserver(medir).observe(pista);
   if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(cinta);
-  let pos = 0, empuje = 0, ultimoY = scrollY, antes = performance.now();
-  // el scroll empuja en su mismo sentido: bajar la página las sube, subirla las baja
-  addEventListener('scroll', () => { const dy = scrollY - ultimoY; ultimoY = scrollY; if (visible) empuje = Math.max(-900, Math.min(900, empuje + dy * 6)); }, { passive: true });
+  // velocidad fija: el scroll no la acelera (acelerar hacía que la página fuera a tirones)
+  let pos = 0, antes = performance.now();
   const paso = t => {
     const dt = Math.min(0.05, (t - antes) / 1000); antes = t;
-    if (visible) {
-      empuje *= Math.pow(0.03, dt);                      // el empujón se frena poco a poco
-      pos -= ((quieto ? 0 : (v ? 24 : 34)) + empuje) * dt;
+    if (visible && !quieto) {
+      pos -= (v ? 24 : 34) * dt;
       if (mitad > 0) pos = ((pos % mitad) - mitad) % mitad;   // siempre entre -mitad y 0: bucle sin saltos
       pista.style.transform = v ? `translate3d(0,${pos}px,0)` : `translate3d(${pos}px,0,0)`;
     }
@@ -899,7 +896,7 @@ document.querySelectorAll('[data-fotos]').forEach(b => b.addEventListener('click
   }));
 })();
 
-/* Galería: cintas que aceleran con el scroll y rejilla bento */
+/* Galería: cintas que pasan solas a velocidad fija y rejilla bento */
 (() => {
   const filas = document.querySelectorAll('.gv__fila');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -919,14 +916,13 @@ document.querySelectorAll('[data-fotos]').forEach(b => b.addEventListener('click
       const io = new IntersectionObserver(es => es.forEach(e => { const d = datos.find(x => x.fila === e.target); if (d) d.visible = e.isIntersecting; }));
       datos.forEach(d => io.observe(d.fila));
     }
-    let ultimoY = scrollY, empuje = 0, antes = performance.now();
-    addEventListener('scroll', () => { empuje = Math.min(empuje + Math.abs(scrollY - ultimoY) * 0.9, 900); ultimoY = scrollY; }, { passive: true });
+    // velocidad fija: el scroll no la acelera (acelerar hacía que la página fuera a tirones)
+    let antes = performance.now();
     const paso = t => {
       const dt = Math.min(0.05, (t - antes) / 1000); antes = t;
-      empuje *= Math.pow(0.04, dt);                       // el empujón del scroll se frena poco a poco
       datos.forEach(d => {
         if (!d.visible && !d.arrastre) return;           // fuera de pantalla no se mueve ni gasta
-        if (!d.arrastre) d.x += d.dir * (34 + empuje) * dt;
+        if (!d.arrastre) d.x += d.dir * 34 * dt;
         if (d.mitad > 0) d.x = ((d.x % d.mitad) - d.mitad) % d.mitad;   // siempre entre -mitad y 0: bucle sin saltos
         d.pista.style.transform = `translate3d(${d.x}px,0,0)`;
       });

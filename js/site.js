@@ -140,24 +140,7 @@ const T = k => { const d = I18N[MIMOSA_LANG] || I18N.es; return k in d ? d[k] : 
     setSpeed(); addEventListener('resize', setSpeed);
   });
 
-  /* ---------- Parallax suave en bandas de imagen ---------- */
-  const bands = $$('.band__img');
-  if (bands.length && !reduce) {
-    // solo al hacer scroll, y primero se leen todas las medidas y después se escribe (sin recalcular a cada paso)
-    let pendiente = false;
-    const tick = () => {
-      pendiente = false;
-      const rects = bands.map(b => b.parentElement.getBoundingClientRect());
-      bands.forEach((b, i) => {
-        const r = rects[i];
-        if (r.bottom < 0 || r.top > innerHeight) return;
-        const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-        b.style.transform = `translate3d(0, ${(-p * 8).toFixed(2)}%, 0)`;
-      });
-    };
-    addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(tick); } }, { passive: true });
-    requestAnimationFrame(tick);
-  }
+  /* Las bandas de imagen se quedan quietas: el parallax ligado al scroll se quitó para que la página vaya fluida */
 
   /* ---------- Carrusel de productos ---------- */
   $$('[data-rail]').forEach(rail => {
